@@ -160,12 +160,23 @@ function draw(tm) {
   const ch = CHAPTERS.filter(([at]) => t >= at).pop();
   time.textContent = (ch ? ch[1] + "　" : "") + fmt(t) + " / " + fmt(DURATION);
 }
-let lastStream = 0, stalled = false;
+let lastStream = 0, stalled = false, stallSince = 0, lastErr = "";
+const DEBUG = q.has("debug"), dbg = DEBUG ? document.body.appendChild(Object.assign(document.createElement("pre"), { style: "position:fixed;left:8px;top:8px;z-index:9;margin:0;font:11px/1.4 ui-monospace,Menlo,monospace;color:#9f9;background:rgba(0,0,0,.7);padding:6px 8px;pointer-events:none;white-space:pre" })) : null;
+addEventListener("error", (e) => (lastErr = String(e.message || e)));
+addEventListener("unhandledrejection", (e) => (lastErr = "promise: " + String(e.reason && (e.reason.message || e.reason))));
 function loop(now) {
+  // the next frame is booked first: whatever goes wrong in this one, the film keeps running
+  requestAnimationFrame(loop);
+  try { frameStep(now); } catch (e) { lastErr = String(e && e.stack || e).slice(0, 300); console.error(e); }
+  if (dbg) { const a = cues.els[0]; dbg.textContent = `t ${t.toFixed(2)}  ${playing ? "playing" : "paused"}${stalled ? "  STALLED" : ""}\naudio ${a.paused ? "paused" : "playing"} @${a.currentTime.toFixed(2)}  rs ${a.readyState}  ok ${cues.ok}\nheld ${Object.keys(held).length}  loading ${loading.size}  gl ${plates.gl.isContextLost() ? "LOST" : "ok"}\n${lastErr}`; }
+}
+function frameStep(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (now - lastStream > 250) { stream(t); lastStream = now; }
-  // like a video buffering: if what is on screen in the next half second hasn't arrived, the clock waits for it
-  stalled = playing && want(t, t + 0.5).some((n) => !held[n]);
+  // like a video buffering: if what is on screen in the next half second hasn't arrived, the clock waits for it, at most 3 s
+  const missing = playing && want(t, t + 0.5).some((n) => !held[n]);
+  if (missing && !stalled) stallSince = now;
+  stalled = missing && now - stallSince < 3000;
   if (playing && !stalled) {
     t += dt;
     if (t >= DURATION) { t = DURATION; pause(); }
@@ -173,7 +184,6 @@ function loop(now) {
   const drift = cues.sync(t, playing && !stalled, now);
   if (drift != null && Math.abs(drift) < 0.3) t += drift * 0.1;
   draw(now / 1000);
-  requestAnimationFrame(loop);
 }
 function play() {
   if (t >= DURATION) t = 0;
@@ -183,10 +193,10 @@ function play() {
 function pause() { playing = false; cues.stop(); document.body.classList.add("paused"); }
 function seek(v) { if (playing) pause(); t = clamp(v, 0, DURATION); stream(t); }
 
-frame.addEventListener("click", (e) => { if (!started) return; e.stopPropagation(); playing ? pause() : play(); });
-$("#hint").addEventListener("click", (e) => { e.stopPropagation(); play(); });
+frame.addEventListener("click", (e) => { if (!started) return; e.stopPropagation(); if (playing) pause(); else { play(); cues.prime(t); } });
+$("#hint").addEventListener("click", (e) => { e.stopPropagation(); play(); cues.prime(t); });
 // before the film has started, a click anywhere outside the controls starts it
-addEventListener("click", (e) => { if (!started && !e.target.closest("#prog")) play(); });
+addEventListener("click", (e) => { if (!started && !e.target.closest("#prog")) { play(); cues.prime(t); } });
 addEventListener("keydown", (e) => {
   if (e.code === "Space") { e.preventDefault(); playing ? pause() : play(); }
   if (e.key === "ArrowRight") seek(t + 2);
@@ -205,6 +215,8 @@ addEventListener("pointermove", (e) => { if (dragging) scrubTo(e); idle(); });
 addEventListener("pointerup", () => (dragging = false));
 let idleT; function idle() { document.body.classList.remove("idle"); clearTimeout(idleT); idleT = setTimeout(() => playing && document.body.classList.add("idle"), 1800); }
 addEventListener("resize", layout);
+glc.addEventListener("webglcontextlost", (e) => { e.preventDefault(); for (const n of Object.keys(held)) if (isImage(n)) { delete tex[n]; delete held[n]; } });
+glc.addEventListener("webglcontextrestored", () => { plates.setup(); stream(t); });
 
 layout();
 await ready(t, 8);

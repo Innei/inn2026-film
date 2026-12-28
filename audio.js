@@ -15,6 +15,7 @@ export class Cues {
   // returns the drift of the first playing cue (audio minus film), or null
   sync(t, playing, now) {
     let drift = null;
+    if (this.probing) return null; // unlock() is testing the real element: leave it alone
     this.cues.forEach((c, i) => {
       const a = this.els[i], lt = t - c.at, inside = lt >= 0 && lt < c.dur;
       if (!playing || !inside) { if (!a.paused) a.pause(); return; }
@@ -28,11 +29,22 @@ export class Cues {
     return drift;
   }
   stop() { for (const a of this.els) a.pause(); }
-  // true when the browser lets this page start sound without a gesture
+  // start the cue that covers film time t right now. Called inside a tap, so iOS lets this element play from then on.
+  prime(t) {
+    this.cues.forEach((c, i) => {
+      const a = this.els[i], lt = t - c.at;
+      if (!a.paused) return;
+      if (lt >= 0 && lt < c.dur) { try { a.currentTime = c.from + lt; } catch {} a.play().then(() => (this.ok = true), () => (this.ok = false)); return; }
+      // not its turn yet: play it silently for a moment so the element counts as started by the user
+      a.muted = true; a.play().then(() => { a.pause(); a.muted = false; this.ok = true; }, () => { a.muted = false; });
+    });
+  }
+  // true when the browser lets this page start sound without a tap. It tries the real first cue (silent until the film
+  // reaches it: iOS ignores volume, so no muted probe; a muted test would pass where sound is still blocked).
   async unlock() {
     if (!this.cues.length) return true;
-    // a probe of its own: the film loop pauses the real elements while the film is stopped
-    const a = new Audio(this.cues[0].src); a.volume = 0;
-    try { await a.play(); a.pause(); return true; } catch { return false; } finally { a.removeAttribute("src"); a.load(); }
+    const a = this.els[0];
+    this.probing = true;
+    try { await a.play(); a.pause(); try { a.currentTime = 0; } catch {} return true; } catch { return false; } finally { this.probing = false; }
   }
 }

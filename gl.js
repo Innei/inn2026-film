@@ -35,7 +35,12 @@ void main(){
 }`;
 export class Plates {
   constructor(canvas) {
-    const gl = (this.gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: false }));
+    this.gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: false });
+    this.setup();
+  }
+  // run again after iOS drops the context under memory pressure and gives it back
+  setup() {
+    const gl = this.gl;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
       if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const p = (this.p = gl.createProgram());
