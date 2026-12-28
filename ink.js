@@ -70,6 +70,11 @@ export class Ink {
     } else if (o.rotate) { g.translate(x, y); g.rotate(o.rotate); g.fillText(s, 0, 0); } else g.fillText(s, x, y);
     g.globalAlpha = 1;
   }
+  rect(x, y, w, h, o = {}) {
+    if (!(o.alpha > 0)) return;
+    const g = this.g, d = this.dpr;
+    g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = o.alpha; g.fillStyle = o.color || "#000"; g.fillRect(x, y, w, h); g.globalAlpha = 1;
+  }
   poly(pts, o = {}) {
     if (!(o.alpha > 0) || pts.length < 2) return;
     const g = this.g, d = this.dpr;

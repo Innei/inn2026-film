@@ -51,13 +51,13 @@ export const IMAGES = Object.fromEntries([
 export const LINES = { gyudon: "lines/gyudon.json", classroom: "lines/classroom.json", dinner: "lines/dinner.json", ...PROLOGUE.lines, ...IDLE.lines, ...ABROAD.lines, ...FINALE.lines, ...LAIWU.lines };
 
 export function compose(t, tm, F, size) {
-  const out = { bg: [0.02, 0.02, 0.02], plates: [], inks: [], segs: [], wisps: [], sparks: [], polys: [], texts: [], wins: [], chat: { a: 0, scale: 1 },
+  const out = { bg: [0.02, 0.02, 0.02], plates: [], inks: [], segs: [], wisps: [], sparks: [], polys: [], texts: [], wins: [], rects: [], chat: { a: 0, scale: 1 },
     sub: null, cap: null, letter: [0, 0, 0], grain: 0.08, card: null, title: null, stamp: null, keys: null };
   for (const act of ACTS) {
     if (t < act.from || t >= act.to) continue;
     const s = act.run(t - act.from, tm, F, size, act.to - act.from);
     if (s.bg) out.bg = s.bg;
-    for (const k of ["plates", "inks", "segs", "wisps", "sparks", "polys", "texts", "wins"]) if (s[k]) out[k].push(...s[k]);
+    for (const k of ["plates", "inks", "segs", "wisps", "sparks", "polys", "texts", "wins", "rects"]) if (s[k]) out[k].push(...s[k]);
     if (s.keys != null) out.keys = s.keys;
     for (const k of ["sub", "cap", "card", "title", "stamp"]) if (s[k] && s[k].a > 0) out[k] = s[k];
     if (s.chat && s.chat.a > 0) out.chat = s.chat;

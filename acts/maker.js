@@ -1,6 +1,7 @@
-// 二 · 造物者 — the monitor's frame opens into a line on paper; this year's things are pinned along it;
+// 二 · 造物者 — the same night: each thing he made this year comes out of the monitor as a print and lands on the desk;
 // 観測 turns into a price line that peaks where he bought, halves, and lands on the music's dip;
-// the flat line that's left carries one small number.
+// the flat line that's left carries one small number; morning comes and the prints are still on the desk.
+import { clock } from "./clock.js";
 export const MAKER = {
   images: Object.fromEntries(["lobehub-app", "yohaku", "lody-ios", "nyatabi", "ryugi-artboard", "kansoku"].map((n) => [n, `assets/lab/${n}.jpg`])),
   lines: {},
@@ -19,10 +20,12 @@ const CARDS = [
   ["ryugi-artboard", "流儀", "当时很喜欢用 Claude Artifacts，自己也做了一个"],
   ["kansoku", "観測", "研究市场行情"],
 ];
-const STOP = (k) => 3 + k * 1.875; // five eighths at q = 80: each card lands on its pluck in the score // when card k arrives in the middle
+const STOP = (k) => 3 + k * 1.875;
+// where each print lands on the desk (frame fractions, centre)
+const DESK_SPOTS = [[0.13, 0.62], [0.29, 0.69], [0.45, 0.62], [0.61, 0.7], [0.75, 0.63], [0.36, 0.5]]; // five eighths at q = 80: each card lands on its pluck in the score // when card k arrives in the middle
 const SUBS = [
-  [3.4, 8.4, "今年自己做的项目和 App 实在是太多了，一下子也列不全，确实是托了 AI 的福。"],
-  [8.8, 13.4, "写到这里，自己都有点不敢相信，原来这些都是今年做的东西。"],
+  [3.0, 7.8, "今年自己做的项目和 App 实在是太多了，一下子也列不全，确实是托了 AI 的福。"],
+  [8.2, 13.4, "很多时候明明已经很晚了，还是想等它做完，看看最后做出来的效果。"],
   [14.6, 18.8, "今年入场买了半导体，没想到一下子就买在了山顶。"],
   [19.2, 22.6, "本来是想赚点钱的，结果又写了个软件。"],
   [22.9, 26.4, "写了个软件，也没赚到钱。"],
@@ -49,41 +52,27 @@ export function maker(t, tm, F, size) {
     return [Math.min(0, Math.max(W - w, W / 2 - u * w)), Math.min(0, Math.max(H - h, H / 2 - v * h)), w, h];
   };
   const plates = [{ kind: 3, rect: [0, 0, W, H], a: 1 }], segs = [], polys = [], texts = [], inks = [];
-  const lineY = H * 0.86, gap = W * 0.58;
-
-  // camera along the line: glide between stops, rest on each card
-  let cam = 0;
-  for (let k = 1; k < CARDS.length; k++) cam += io(ramp(t, STOP(k) - 1.05, STOP(k) - 0.05));
-  const cardAt = (k) => {
-    const [name] = CARDS[k], [iw, ih] = size[name], h = H * 0.56, w = h * (iw / ih);
-    return [W / 2 + (k - cam) * gap - w / 2, H * 0.12, w, h];
-  };
-
-  // 0–3: the dawn room goes back to lines, its screen opens into the first card
-  if (t < 3.4) {
-    const room = cover("roomDawn" in size ? "roomDawn" : "room", 1, 0.5, 0.5);
-    plates.push({ name: "roomDawn" in size ? "roomDawn" : "room", rect: room, a: 1, p: 1 - ramp(t, 0.2, 1.8), f: [0.875, 0.31] });
-    inks.push({ name: "roomDawn" in size ? "roomDawn" : "room", rect: room, p: 1 - ramp(t, 0.8, 2.4), f: [0.875, 0.31], alpha: ramp(t, 0, 0.6), lw: 1.05 });
-    const scr = [room[0] + 0.775 * room[2], room[1] + 0.07 * room[3], 0.2 * room[2], 0.5 * room[3]];
-    const k = io(ramp(t, 1.0, 3.0)), c0 = cardAt(0), r = scr.map((v, i) => lerp(v, c0[i], k));
-    polys.push({ pts: [[r[0], r[1]], [r[0] + r[2], r[1]], [r[0] + r[2], r[1] + r[3]], [r[0], r[1] + r[3]], [r[0], r[1]]], lw: 1.4, alpha: ramp(t, 0.4, 1.0) * (1 - ramp(t, 3.0, 3.4)), color: INK });
-  }
-  // the line the year is pinned to
-  const lineIn = io(ramp(t, 2.2, 3.6)), lineOut = ramp(t, 13.6, 15.0);
-  segs.push({ a: [0, lineY], b: [W * lineIn, lineY], lw: 1.2, alpha: 1 - lineOut });
-
-  const kan = ramp(t, 13.4, 14.8); // 観測 gives way to its price line
-  CARDS.forEach(([name, title, note], k) => {
-    const r = cardAt(k);
-    if (r[0] > W + 40 || r[0] + r[2] < -40) return;
-    const a = ramp(t, 2.4 + (k ? 0 : 0.2), 3.2) * (k === CARDS.length - 1 ? 1 - kan : 1 - ramp(t, 13.4, 14.2));
+  // 0–14: the same night as act one. Each thing he made comes out of the monitor as a print and lands on the desk
+  // on its pluck; 観測 then grows into the price chart. 30–36: morning, the prints are still on the desk.
+  const roomName = "room3am" in size ? "room3am" : "room", room = cover(roomName, 1.02, 0.5, 0.5);
+  const roomA = 1 - ramp(t, 13.6, 14.6), dawnA = ramp(t, 30.2, 31.8);
+  if (roomA > 0) plates.push({ name: roomName, rect: room, a: roomA });
+  if (dawnA > 0) plates.push({ name: "roomDawn" in size ? "roomDawn" : "room", rect: cover("roomDawn" in size ? "roomDawn" : "room", 1.02, 0.5, 0.5), a: dawnA });
+  const scr = [room[0] + 0.79 * room[2], room[1] + 0.1 * room[3], 0.17 * room[2], 0.36 * room[3]];
+  const box = [W * 0.14, H * 0.08, W * 0.72, H * 0.74];
+  CARDS.forEach(([name, title], k) => {
+    const land = STOP(k), out = land - 0.7;
+    if (t < out) return;
+    const e = out3(ramp(t, out, land)), [iw, ih] = size[name], ph = H * 0.21, pw = ph * (iw / ih);
+    const [cu, cv] = DESK_SPOTS[k], tx = W * cu - pw / 2, ty = H * cv - ph / 2;
+    let r = [lerp(scr[0], tx, e), lerp(scr[1], ty, e), lerp(scr[2], pw, e), lerp(scr[3], ph, e)];
+    const last = k === CARDS.length - 1;
+    if (last && t < 30) { const g = io(ramp(t, 13.0, 14.4)); r = r.map((v, i) => lerp(v, box[i], g)); }
+    const a = (t < 15 ? 1 - ramp(t, last ? 14.0 : 13.6, last ? 14.8 : 14.4) : dawnA) * ramp(t, out, out + 0.15);
     if (a <= 0) return;
-    plates.push({ kind: 1, rect: [r[0] + 0.01 * H - 8, r[1] + 0.02 * H - 8, r[2] + 16, r[3] + 16], a: a * 0.8 });
-    plates.push({ name, rect: r, a, border: 0.012 });
-    const cx = r[0] + r[2] / 2;
-    texts.push({ s: title, x: cx, y: r[1] + r[3] + H * 0.07, size: H * 0.045, font: SERIF, align: "center", color: INK, alpha: a });
-    texts.push({ s: note, x: cx, y: r[1] + r[3] + H * 0.125, size: H * 0.026, align: "center", color: INK, alpha: a * 0.7 });
-    segs.push({ a: [cx, lineY - 6], b: [cx, lineY + 6], lw: 1.2, alpha: a * (1 - lineOut) });
+    plates.push({ kind: 1, rect: [r[0] + 0.008 * H - 6, r[1] + 0.016 * H - 6, r[2] + 12, r[3] + 12], a: a * 0.7 });
+    plates.push({ name, rect: r, a, border: 0.02 });
+    if (t < 13.4) texts.push({ s: title, x: r[0] + r[2] / 2, y: r[1] + r[3] + H * 0.035, size: H * 0.026, font: SERIF, align: "center", color: "#f1e8d6", alpha: a * 0.85 * ramp(t, land, land + 0.4) });
   });
 
   // 14–26: the price line; bought at the top; halved by the dip in the music
@@ -94,7 +83,7 @@ export function maker(t, tm, F, size) {
     const pts = PRICE.filter(([x]) => x <= upTo).map(at);
     const settle = io(ramp(t, 26.2, 28.0)), endY = H * 0.72;
     const shown = pts.map(([x, y], i) => [x, lerp(y, endY, settle)]);
-    polys.push({ pts: shown, lw: 2.2, alpha: ramp(t, 13.8, 14.4) * (1 - ramp(t, 34.8, 36)), color: INK });
+    polys.push({ pts: shown, lw: 2.2, alpha: ramp(t, 13.8, 14.4) * (1 - ramp(t, 30.0, 31.0)), color: INK });
     polys.push({ pts: [at([0, 0.86]), at([1, 0.86])], lw: 1, alpha: ramp(t, 13.8, 14.6) * (1 - settle), color: INK });
     const peak = at(PRICE.reduce((m, p) => (p[1] < m[1] ? p : m)));
     const mark = ramp(t, 17.25, 17.75) * (1 - settle);
@@ -106,10 +95,7 @@ export function maker(t, tm, F, size) {
     if (half > 0) { const e = pts[pts.length - 1]; texts.push({ s: "-50%", x: e[0] + H * 0.02, y: e[1], size: H * 0.03, color: RED, alpha: half, weight: 600 }); }
     texts.push({ s: "観測 · 半导体", x: box[0], y: box[1] - H * 0.01, size: H * 0.026, color: INK, alpha: ramp(t, 14, 14.8) * (1 - settle) * 0.7 });
     // 26–30: what's left is flat; one small number sits on it
-    const m = ramp(t, 27.0, 28.2) * (1 - ramp(t, 31.6, 33.0));
-    // 30–36: 一个人的生意 — the flat line goes on to the right, into the dark
-    const on = io(ramp(t, 30.2, 34.6)), endX = box[0] + box[2];
-    if (on > 0) segs.push({ a: [endX, endY], b: [endX + (W - endX) * on, endY], lw: 2.2, alpha: 1 - ramp(t, 34.8, 36), color: INK });
+    const m = ramp(t, 27.0, 28.2) * (1 - ramp(t, 30.0, 31.0));
     if (m > 0) {
       const x = W * 0.5;
       texts.push({ s: "Artideck", x, y: endY - H * 0.16, size: H * 0.05, font: SERIF, align: "center", color: INK, alpha: m });
@@ -122,5 +108,6 @@ export function maker(t, tm, F, size) {
   const fade = (a, b) => ramp(t, a, a + 0.45) * (1 - ramp(t, b - 0.45, b));
   return { bg: [0.02, 0.02, 0.02], plates, inks, segs, polys, texts, grain: 0.08,
     sub: sub ? { text: sub[2], a: fade(sub[0], sub[1]) } : null,
-    cap: t > 2.8 && t < 13.2 ? { text: "2026　做过的东西", a: fade(2.8, 13.2) } : null };
+    cap: t > 2.8 && t < 13.2 ? { text: "2026　做过的东西", a: fade(2.8, 13.2) } : null,
+    stamp: { text: clock(t, t < 20 ? [[0, 615], [13.4, 652]] : [[30.2, 690], [36, 722]]), a: (1 - ramp(t, 13.4, 14.0)) + ramp(t, 30.8, 31.6) } };
 }

@@ -83,6 +83,7 @@ function draw(tm) {
   for (const p of s.plates) plates.draw({ ...p, tex: tex[p.name], tm });
   plates.draw({ kind: 2, rect: [0, 0, F.w, F.h], a: s.grain, sat: 0.55, tm });
   ink.begin(F.w, F.h, F.dpr);
+  for (const r of s.rects) ink.rect(r.x, r.y, r.w, r.h, r);
   for (const i of s.inks) ink.draw(i.name, i.rect, i.p, i);
   for (const w of s.wisps) ink.wisp(w[0], w[1], w[2], tm, w[3], "rgba(255,250,240,1)");
   for (const g of s.segs) ink.seg(g.a, g.b, g);
