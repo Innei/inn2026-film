@@ -10,10 +10,9 @@ const INK = "#2b2520", RED = "#b8452e", SERIF = '"Songti SC", "STSong", serif';
 export const WINTER = { images: { marina: "assets/photos/sanya-4256.jpg" } };
 const PHOTO_HORIZON = 0.64; // the waterline under the yachts
 const SUBS = [
-  [0.4, 4.2, "这几天在三亚，冬天有很多人来这里度假。"],
-  [4.5, 8.4, "看着身边的人，会觉得 AI 好像离他们的生活很遥远。"],
-  [9.6, 14.2, "23 年我自己离职，去了一家创业公司。24 年第一次被裁员，25 年又被裁了，"],
-  [14.5, 18.2, "到了 26 年年底，又面临着同样的问题。"],
+  [0.6, 5.2, "这几天在三亚，冬天有很多人来这里度假。"],
+  [5.8, 10.6, "看着身边的人，会觉得 AI 好像离他们的生活很遥远。"],
+  [12.2, 16.8, "到了 26 年年底，又面临着同样的问题。"],
   [19.0, 24.6, "以前我还挺乐观的，觉得程序员到了 35 岁才会有中年危机。"],
   [25.0, 30.6, "没想到自己才工作了四年，26 岁就已经开始考虑以后不做程序员还能做些什么了。"],
   [31.0, 36.6, "但这一次我真的觉得可能是程序员的最后一个寒冬了，再也没有下一次了。"],
@@ -48,7 +47,6 @@ export function winter(t, tm, F, size) {
   texts.push({ s: "工作四年", x: x26, y: hy - H * 0.14, size: H * 0.028, font: SERIF, align: "center", color: RED, alpha: 0.7 * ramp(t, m26 + 1.6, m26 + 2.4) * gone });
   const sub = SUBS.find(([a, b]) => t >= a && t < b);
   const fade = (a, b) => ramp(t, a, a + 0.45) * (1 - ramp(t, b - 0.45, b));
-  return { bg: [0.02, 0.02, 0.02], plates, segs, texts, grain: 0.08, scratch: t >= mStrike ? 1 : 0,
-    sub: sub ? { text: sub[2], a: fade(sub[0], sub[1]) } : null,
+  return { bg: [0.02, 0.02, 0.02], plates, segs, texts, grain: 0.08,    sub: sub ? { text: sub[2], a: fade(sub[0], sub[1]) } : null,
     cap: { text: "寒冬未尽", a: fade(19.6, 35.4) } };
 }

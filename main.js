@@ -39,7 +39,7 @@ reply.innerHTML = REPLY.map(([, , aside]) => `<p class="${aside ? "aside" : ""}"
 const replyP = [...reply.children];
 $("#letter").innerHTML = LETTER.map(([, s]) => `<span>${s}</span>`).join("");
 const letterS = [...$("#letter").children];
-let lastComposer = "", lastTyped = 0, actx = null, lastKeys = 0, lastScratch = 0;
+let lastComposer = "", lastTyped = 0, actx = null, lastKeys = 0;
 function click() {
   try {
     actx = actx || new AudioContext();
@@ -48,21 +48,6 @@ function click() {
     const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
     f.type = "bandpass"; f.frequency.value = 1800 + Math.random() * 900; f.Q.value = 1.2; g.gain.value = 0.22;
     src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
-  } catch {}
-}
-// a pencil struck across paper: grainy noise, a bright band that rises as the stroke speeds up
-function scratch(dur = 0.45) {
-  try {
-    actx = actx || new AudioContext();
-    const sr = actx.sampleRate, buf = actx.createBuffer(1, sr * dur, sr), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) {
-      const u = i / d.length, env = Math.min(1, u * 14) * Math.pow(1 - u, 1.6), grain = 0.55 + 0.45 * Math.abs(Math.sin(i * 0.013) * Math.sin(i * 0.0047));
-      d[i] = (Math.random() * 2 - 1) * env * grain;
-    }
-    const src = actx.createBufferSource(), bp = actx.createBiquadFilter(), hp = actx.createBiquadFilter(), g = actx.createGain(), now = actx.currentTime;
-    bp.type = "bandpass"; bp.Q.value = 0.9; bp.frequency.setValueAtTime(2400, now); bp.frequency.linearRampToValueAtTime(4200, now + dur);
-    hp.type = "highpass"; hp.frequency.value = 900; g.gain.value = 0.32;
-    src.buffer = buf; src.connect(hp).connect(bp).connect(g).connect(actx.destination); src.start();
   } catch {}
 }
 function drawChat(t, tm, c) {
@@ -107,7 +92,6 @@ function draw(tm) {
   for (const x of s.texts) ink.text(x.s, x.x, x.y, x);
   drawCard(s.card); drawTitle(s.title);
   if (s.keys != null && s.keys > lastKeys && playing) click(); lastKeys = s.keys ?? 0;
-  if (s.scratch != null && s.scratch > lastScratch && playing) scratch(); lastScratch = s.scratch ?? 0;
   const st = $("#stamp"); if (st.textContent !== (s.stamp?.text || "")) st.textContent = s.stamp?.text || ""; st.style.opacity = s.stamp?.a || 0;
   drawChat(t, tm, s.chat);
   if (sub.textContent !== (s.sub?.text || "")) sub.textContent = s.sub?.text || "";
