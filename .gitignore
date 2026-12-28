@@ -1,0 +1,14 @@
+# working material that is not published
+raw/
+conv/
+ref/
+src/
+dist/
+music/film.wav
+music/film.stems/
+music/listen/
+music/*.wav
+assets/*.png
+assets/laiwu*.mp3
+.DS_Store
+node_modules/

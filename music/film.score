@@ -1,0 +1,769 @@
+score 0.3
+title   来路 · 电影版  The Road Behind (film cut)
+by      Innei & Claude
+after   邱有句《云村的告别》
+# Scored to the film 《2026 · 在真实与虚构之间》: one piece, one render. Section marks are film cues.
+# D major is the waking world, E major is the dream. The music starts at film 0:02.
+
+instruments
+  piano    piano
+  harp     harp
+  violins  violins
+  cello    cello
+
+piece film  来路 · 在真实与虚构之间
+  meter   4/4
+  tempo   q = 80
+  key     D major
+
+  chords prelude  — bass | voicing
+    D        D2  | D4 F#4 A4
+    G/D      D2  | B3 D4 G4
+    D        D2  | D4 F#4 A4
+    A/C#     C#2 | C#4 E4 A4
+
+  chords theme
+    D        D2  | D4 F#4 A4
+    A/C#     C#2 | C#4 E4 A4
+    Bm       B1  | B3 D4 F#4
+    F#m/A    A1  | A3 C#4 F#4
+    G        G2  | B3 D4 G4
+    D/F#     F#2 | A3 D4 F#4
+    Em7      E2  | B3 D4 E4 G4
+    A        A2  | A3 C#4 E4 A4
+
+  chords motif  — under the title; Asus4 hands its D4 to the marina at 0:38
+    D        D2  | D4 F#4 A4
+    A/C#     C#2 | C#4 E4 A4
+    Bm       B1  | B3 D4 F#4
+    Asus4    A2  | A3 D4 E4
+
+  chords paint  — the painting develops; IV to V, so the title lands on I
+    G        G2  | B3 D4 G4
+    D/F#     F#2 | A3 D4 F#4
+    Em7      E2  | B3 D4 E4 G4
+    A        A2  | A3 C#4 E4 A4
+
+  chords sleep
+    G        G2  | B3 D4 G4
+    A        A2  | A3 C#4 E4
+    F#m7     F#2 | A3 C#4 E4
+    Bm       B1  | B3 D4 F#4
+    Em7      E2  | G3 B3 D4
+    A/C#     C#2 | C#4 E4 A4
+
+  chords dawn
+    G        G2  | B3 D4 G4
+    A7       A2  | A3 C#4 E4 G4
+
+  chords cards
+    D        D2  | D4 F#4 A4
+    A/C#     C#2 | C#4 E4 A4
+    Bm       B1  | B3 D4 F#4
+    F#m/A    A1  | A3 C#4 F#4
+    G        G2  | B3 D4 G4
+
+  chords market
+    Bm       B1  | B3 D4 F#4
+    A/C#     C#2 | C#4 E4 A4
+    D        D2  | D4 F#4 A4
+    Em7      E2  | B3 D4 E4 G4
+    A7       A2  | A3 C#4 E4 G4
+
+  chords tokyo
+    D        D2  | D4 F#4 A4
+    A/C#     C#2 | C#4 E4 A4
+    Bm       B1  | B3 D4 F#4
+
+  chords train
+    F#m/A    A1  | A3 C#4 F#4
+
+  chords fog
+    Em9      E2  | G3 B3 D4 F#4
+
+  chords kyoto  — 凶 → 大吉: the minor third turns major on beat 2
+    Gm       G2  | G3 Bb3 D4    q
+    G        G2  | G3 B3 D4     h.
+    D/F#     F#2 | A3 D4 F#4
+    Em7      E2  | B3 D4 E4 G4
+    A        A2  | A3 C#4 E4 A4
+    D        D2  | D4 F#4 A4
+    A7       A2  | A3 C#4 E4 G4
+
+  chords meals
+    D        D2  | D4 F#4 A4
+    A/C#     C#2 | C#4 E4 A4
+    Bm       B1  | B3 D4 F#4
+    F#m/A    A1  | A3 C#4 F#4
+
+  chords spring
+    Gmaj7    G2  | F#3 B3 D4
+    D/F#     F#2 | A3 D4 F#4
+    Em9      E2  | G3 B3 D4 F#4
+    A        A2  | E3 A3 C#4
+
+  chords door  — B is the dominant of the dream's key
+    Bm       B1  | F#3 B3 D4
+    B7sus4   B1  | E3 F#3 A3    h
+    B7       B1  | D#3 F#3 A3   h
+
+  chords after  — played in E: A  E/G#  F#m7  B  A  E/G#  E
+    G        G2  | B3 D4 G4
+    D/F#     F#2 | A3 D4 F#4
+    Em7      E2  | B3 D4 E4 G4
+    A        A2  | A3 C#4 E4 A4
+    G        G2  | B3 D4 G4
+    D/F#     F#2 | A3 D4 F#4
+    D        D2  | D4 F#4 A4
+
+  chords hush  6 bars each
+    D        D2  | D4 F#4 A4
+
+  chords letter-open  — back from E to D
+    E        E2  | G#3 B3 E4
+    Em7      E2  | G3 B3 D4
+
+  chords letter-world
+    D        D2  | D4 F#4 A4
+    G/D      D2  | B3 D4 G4
+    D        D2  | D4 F#4 A4
+
+  chords letter-turn  — the turn of 来路, slowly, then home to D
+    G        G2  | B3 D4 G4
+    A        A2  | A3 C#4 E4
+    F#m7     F#2 | A3 C#4 E4
+    Bm       B1  | B3 D4 F#4
+    Em7      E2  | G3 B3 D4
+    A/C#     C#2 | C#4 E4 A4
+    G        G2  | B3 D4 G4
+    A7       A2  | A3 C#4 E4 G4
+    G        G2  | B3 D4 G4
+    D        D2  | D4 F#4 A4
+
+  chords letter-last  — 写在最后
+    G        G2  | B3 D4 G4
+    D/F#     F#2 | A3 D4 F#4
+    Em7      E2  | B3 D4 E4 G4
+    G/D      D2  | B3 D4 G4
+    A7sus4   A1  | E3 A3 D4 G4
+
+  chords line
+    D        D2  | D4 F#4 A4
+    G/D      D2  | B3 D4 G4
+
+  chords winter
+    D        D3 | D4 F#4 A4
+    G/D      D3 | B3 D4 G4
+    D        D3 | D4 F#4 A4
+    G/D      D3 | B3 D4 G4
+    D        D3 | D4 F#4 A4
+    D5       D3 | A3 D4
+    D        D3 | D4 F#4 A4
+    D5       D3 | A3 D4
+    Bm       B2 | D4 F#4 B4
+    Bm/F#    F#2 | B3 D4 F#4
+    Asus4    A2 | A3 D4 E4
+    Asus4    A2 | A3 D4 E4
+
+  chords opc  2 bars each
+    Asus4    A2 | A3 D4 E4
+
+  chords step
+    E        E2 | G#3 B3 E4
+    Em       E2 | G3 B3 E4
+    A7       A2 | G3 C#4 E4
+    D        D2 | F#3 A3 D4
+
+  chords written  4 bars each
+    D        D2 | F#3 A3 D4
+
+  chords coda
+    G/D      D2 | B3 D4 G4
+    Em7      E2 | B3 D4 G4
+    Bm       B2 | B3 D4 F#4
+    Asus4    A2 | A3 D4 E4
+    A        A2 | A3 C#4 E4
+    D        D2 | A3 D4 F#4
+    D/F#     F#2 | A3 D4 F#4
+    G        G2 | B3 D4 G4
+    Em7      E2 | B3 D4 G4
+    A        A2 | A3 C#4 E4
+    Bm       B2 | B3 D4 F#4
+    G        G2 | B3 D4 G4
+    D/A      A2 | A3 D4 F#4
+    Bm       B2 | B3 D4 F#4
+    E        E2 | G#3 B3 E4
+    E        E2 | G#3 B3 E4
+    Asus4    A2 | A3 D4 E4
+    D        D2 | A3 D4 F#4
+    A/C#     C#2 | A3 C#4 E4
+    Bm       B2 | B3 D4 F#4
+
+  chords end
+    Asus4    A2 | A3 D4 E4
+    D        D2 | A3 D4 F#4
+    D        D2 | A3 D4 F#4
+
+  part flow  piano  mp  — from road.score
+    1     bass        w   >
+    1&    fifth       q.  soft
+    2     bass+8va    q.
+    2&    t2          q.  soft
+    3     t3          q.
+    3&    t2          q.  soft
+    4     bass+8va    q.
+    4&    t1          q.  soft
+
+  part flow-hi  piano  — flow with the 1& an octave up, for bars whose fifth would sit in a third under C3
+    1     bass        w   >
+    1&    fifth+8va   q.  soft
+    2     bass+8va    q.
+    2&    t2          q.  soft
+    3     t3          q.
+    3&    t2          q.  soft
+    4     bass+8va    q.
+    4&    t1          q.  soft
+
+  part flow2  piano  — flow again, for a second bar range in one row
+    1     bass        w   >
+    1&    fifth       q.  soft
+    2     bass+8va    q.
+    2&    t2          q.  soft
+    3     t3          q.
+    3&    t2          q.  soft
+    4     bass+8va    q.
+    4&    t1          q.  soft
+
+  part violin-high  violins
+    1     top+8va     w+s   late 75ms
+
+  part stream  piano  inner  mp
+    1     t1+8va      q   softer  late s
+    1&    t3          q   softer  late s
+    2     t2+8va      q   softer  late s
+    2&    t1+8va      q   softer  late s
+    3     t3+8va      q   softer  late s
+    3&    t2+8va      q   softer  late s
+    4     t1+8va      q   softer  late s
+    4&    t3          q   softer  late s
+
+  part sparse  piano  mp
+    1     bass        w   >
+    1     chord       h   soft    roll 30ms
+    3     upper       h   softer  roll 40ms
+
+  part tick  piano  mp  — staccato, no pedal: the room at night
+    1     bass        e   soft
+    2     t2          e   softer
+    3     t1          e   soft
+    4     t3          e   softer
+
+  part cello-pad  cello  f
+    1     bass+8va    w+s
+
+  part violin-pad  violins  mp
+    1     t2+8va      w+s   late 40ms
+    1     top+8va     w+s   late 75ms
+
+  part harp-roll  harp  mp
+    1     t1+8va t2+8va t3+8va bass+15ma   h.  roll s
+
+  part harp-arp  harp  mp
+    1     bass+8va    h.  soft
+    1&    t1+8va      h   softer
+    2     t2+8va      h   softer
+    2&    t3+8va      h   softer
+
+  part pizz  violins pizz.  mf
+    2     t1+8va      e
+    4     t3+8va      e
+
+  part pedal
+    1     Ped.
+
+  part sea-drone  piano  once  mp
+    1.1   D2          w+w   pp
+    1.1   D3          w+w   ppp
+
+  part sea-wash  harp  once  mp  — the photo turns to paper
+    3.1   D4 F#4 A4 D5 F#5 A5 D6   h.  pp  roll s
+
+  part sea-glint  harp  once  mp  — the glint the painting grows from
+    3.4   F#6         h     ppp
+    4.2&  A6          q     pppp
+
+  part motif  piano  once  lead  mp  — only the first bar; the answer waits for the end of the film
+    1.1   F#5         h     mp
+    1.3   E5          q     mp  soft
+    1.4   D5          h.    mp  soft
+
+  part agents-keys  piano  once  mp  — 24 agent windows, one attack each, piano and pizzicato in turn
+    3.4   F#5   e   pp
+    4.1&  C#5   e   pp
+    4.2&  F#5   e   pp
+    4.4   C#6   e   pp
+    5.1&  B5    e   pp
+    5.2&  G5    e   p
+    5.4   B5    e   p
+    6.1&  F#5   e   p
+    6.2&  D6    e   p
+    6.4   A5    e   mp
+    7.1&  E5    e   mp
+    7.2&  B5    e   mp
+
+  part agents-pizz  violins pizz.  once  mp
+    3.4&  D5    e   pp
+    4.2   A5    e   pp
+    4.3&  E5    e   pp
+    4.4&  A5    e   pp
+    5.2   D5    e   p
+    5.3&  D6    e   p
+    5.4&  G5    e   p
+    6.2   A5    e   p
+    6.3&  F#6   e   p
+    6.4&  D6    e   mp
+    7.2   G5    e   mp
+    7.3&  E6    e   mp
+
+  part idle-desk  piano  once  mp  — the horizon lands as the desk edge; after the windows are pulled back, one low A
+    1.1   D3          e     mp
+    8.4   A1 A2       q     p
+
+  part red-line  violins  once  mp  — the frontier models: one chord tone higher every bar
+    1.1   B4          w+s   p
+    2.1   C#5         w+s   p
+    3.1   E5          w+s   mp
+    4.1   F#5         w+s   mp
+    5.1   G5          w     mp
+  part blue-line  piano  mp  — ordinary people: the same D4, every half bar
+    1     D4          h     pp
+    3     D4          h     pp
+  part dawn-wash  harp  once  mp
+    6.1   D4 G4 B4 D5 G5 B5      h.  pp  roll s
+  part dawn-hold  piano  once  mp  — three beats of G, then the question in silence
+    1.1   G2 D3       h.    p
+    1.1   B3 D4 G4    h.    pp  roll 30ms
+    1.1   Ped.
+    1.4   *
+
+  part card-low  piano  once  mp
+    1.1   D3          q     mp
+
+  part card-pizz  violins pizz.  once  mp  — one pluck per project card, five eighths apart
+    2.1   A5    e   mf
+    2.3&  C#6   e   mf
+    3.2   B5    e   mf
+    3.4&  F#5   e   mf
+    4.3   A5    e   mf
+    5.1&  B5    e   mf
+
+  part cello-short  cello  mp
+    1     bass+8va    q
+    3     bass+8va    q   soft
+
+  part market-hits  piano  once  mp  — 入场 at the top; the floor falls out at 110
+    1.4   B5 D6 F#6   q     mp  >
+    4.1   E1 E2       w     mp  >
+    5.1   A2 G3 C#4 E4      h.  pp  roll 40ms
+
+  part tokyo-tune  piano  once  lead  mp  — the first half of the tune, sung on the trip
+    1.1   F#5         h     mp
+    1.3   E5          q
+    1.4   D5          q
+    2.1   E5          h.    p
+    2.4   A4          q     p
+    3.1   D5          h     mp
+    3.3   F#5         h     mp
+
+  part train-tune  piano  once  lead  mp
+    1.1   A5          h     mp
+
+  part fog-cello  cello  once  mp
+    1.1   E3          w     p
+  part fog-keys  piano  once  mp
+    1.1   E2 B2       w     pp
+    1.2   G3 D4 F#4   h.    ppp  roll 60ms
+
+  part kyoto-tune  piano  once  lead  mp  — the second half; 大吉 on beat 2 of the first bar
+    1.1   D5          h     mp
+    1.3   B4          q
+    1.4   D5          q
+    2.1   F#5         h     mf
+    2.3   A5          q
+    2.4   F#5         q
+    3.1   E5          h     mp
+    3.3   D5          q
+    3.4   B4          q
+    4.1   E5          w     mp
+
+  part fortune  piano  once  mp  — 凶 → 大吉: only the third moves, B♭ to B
+    1.1   G2 D3       w     p
+    1.1   Bb3         q     mp
+    1.2   B3          h.    mp
+    1.2   Ped.
+
+  part kyoto-strings  violins  once  mp  — the A of the A7 is handed to the meals' first pluck
+    5.1   F#4 A4      w     p
+    6.1   A4          h.    p
+
+  part deal-pizz  violins pizz.  once  mp  — nine prints, nine plucks
+    1.1   A4    e   mp
+    1.3   F#5   e   mp
+    1.3&  A5    e   mp
+    2.1   E5    e   mp
+    2.1&  A5    e   mp
+    2.2   C#6   e   mp
+    2.3   E5    e   p
+    2.3&  A5    e   p
+    2.4   C#6   e   p
+
+  part meal-keys  piano  once  mp
+    1.1   D3          h     p
+    3.1   D5          h     p
+    3.3   B4          h     p
+    4.1   C#5         h     pp
+    4.3   A4          h     pp
+
+  part spring-tune  piano  once  lead  mp  — the tune an octave down, in the dream
+    1.2   D4          h     p
+    1.4   B3          q
+    2.1   F#4         h
+    2.3   A4          q
+    2.4   F#4         q
+    3.1   E4          h
+    3.3   D4          q
+    3.4   B3          q
+    4.1   E4          h.    p
+
+  part spring-cello  cello  once  mp  — the cello takes the piano's last note
+    2.4   F#3         h.+h  pp
+
+  part sparkle  harp  ad lib.
+    chance   18%
+    notes    G lydian, D6 to B6, 8va 15% of the time
+    dynamic  pppp-pp
+    length   h.
+    timing   anywhere within the eighth
+
+  part door-pedal  once
+    1.1   Ped.
+    2.1   *
+
+  part door  once  mp  — into the dream: E4 to D#4, a harp run, and the pickup
+    1.1   cello    B2           w+h   p
+    2.1   piano    E4           h     p
+    2.3   piano    D#4          h     mp
+    2.4   harp     B3           s     mp
+    2.4e  harp     D#4          s     mp
+    2.4&  harp     F#4          s     mp
+    2.4a  harp     A4           s     mp
+    2.4   piano    E5           e.    mp
+    2.4&  piano    F#5          e.    mp
+
+  part theme  piano  mf  overlap e  lead
+    | F#5 h   E5 q   D5 q  | E5 h.   A4 q         | D5 h    F#5 h       | A5 h    F#5 q   E5 q |
+    | D5 h    B4 q   D5 q  | F#5 h   A5 q   F#5 q | E5 h    D5 q   B4 q | E5 w                 |
+
+  part violin-theme  violins  doubles theme 8vb  overlap s  lead  mp
+
+  part dinner-close  piano  once  mp  — 后来也就放弃了: the left hand lets go on the last beat
+    7.1   bass        h.    mp  >
+    7.1&  fifth       q.    soft
+    7.2&  t2          q     soft
+    7.3   t3          q
+    7.3&  t2          e     soft
+    7.1   Ped.
+    7.4   *
+  part dinner-cello  cello  once  mp
+    7.1   bass+8va    h.    mf
+
+  part after-keys  piano  once  mp  — the letter to her: one touch every four seconds
+    1.1   bass+8va    w     p
+    1.1   upper       w     pp   roll 40ms
+    3.1   bass+8va t1 t2    w     pp   roll 30ms
+    4.1   bass+8va t1 t2    w     pp   roll 30ms
+    5.1   D5          h     p
+    5.3   B4          q     p
+    5.4   D5          q     p
+    6.1   F#4         w     pp
+    7.1   *
+    1.1   Ped.
+    3.1   Ped.
+    5.1   Ped.
+    6.1   Ped.
+  part after-cello  cello  once  mp
+    1.1   bass+8va    w     p
+
+  part letter-open  piano  once  mp  — G# of the dream falls to G
+    1.1   G#4         w     pp
+    2.1   G4          w     pp
+    1.1   Ped.
+    2.1   Ped.
+
+  part letter-tune  piano  p  overlap e  lead  — the turn's tune at q = 60; 「不要把快乐……」 lands on the D
+    | D5 q.   E5 e   D5 q   B4 q  | C#5 h.   A4 q        | A4 q   C#5 q   E5 q   F#5 q | F#5 h.   E5 e   D5 e |
+    | D5 q.   E5 e   G5 q   F#5 e   E5 e | E5 h   C#5 q   A4 q | B4 q   D5 q   G5 q   F#5 e   G5 e | A5 h   G5 q   E5 q |
+    | D5 h.   B4 q | A4 w |
+
+  part last-keys  piano  once  mp  — Innei，今年辛苦了 … 而这段路，还在写
+    1.1   G2 D3       w     p
+    1.1   B3 D4 G4    w     pp   roll 40ms
+    2.1   F#2         w     pp
+    2.1   A3 D4 F#4   w     pp   roll 40ms
+    3.1   E2          w     pp
+    3.1   B3 D4 G4    w     ppp  roll 40ms
+    4.1   D3          w     pp
+    4.1   B3 D4 G4    w     ppp  roll 40ms
+    5.1   A2          h.    pp
+    5.1   E3 A3 D4    h.    ppp  roll 40ms
+    5.4   *
+    5.4   C#4         q     pp
+    5.4   D5          s     mp  soft  late 250ms
+    5.4&  E5          s     mp  soft  late 125ms
+    1.1   Ped.
+    2.1   Ped.
+    3.1   Ped.
+    4.1   Ped.
+    5.1   Ped.
+
+  part letter-harp  harp  once  mp  — a roll for 今年辛苦了; then five notes, five lines of the staff
+    1.1   G3 B3 D4 G4 B4 D5   h.  pp  roll s
+    5.1&  A3          h.    pp
+    5.2   E4          h.    pp
+    5.2&  G4          h.    pp
+    5.3   D5          h     pp
+    5.3&  E5          h     pp
+
+  part reveal-bow  once  mp  — 6:38.1 the cello; 6:43.5 「编曲」: violins and one harp roll; all gone by 6:48.25
+    5.2&  cello    G3      h+e    pp
+    6.1   cello    F#3     w      p
+    7.1   cello    E3      w      p
+    7.1&  violins  E5      h.+s   pp  late 125ms
+    7.1&  harp     B3 E4 G4 D5   h  pp  roll s  late 125ms
+    8.1   cello    A3      h.     pp
+    8.1   violins  C#5     h.     pp
+
+  part line-keys  piano  once  mp
+    1.1   D3          w     p
+    1.1   F#4 A4      w     pp
+    2.1   D3          w     pp
+    2.1   B3 D4 G4    w     pp  roll 30ms
+
+  part winter-thread  piano  once  pp
+    1.1   *
+    1.1   D4      w
+    1.3   F#4     h   ppp
+    2.1   D3 B3   w
+    3.1   D3 A3   w
+    4.1   D3 B3   w
+    5.1   A3 D4   w
+    6.1   D4      h   ppp
+    7.1   A3      w   ppp
+    8.1   D4      h   ppp
+    10.1  F#3 D4  w
+    11.1  A2 E4   w   late 125ms
+    12.1  D4      h   ppp  late 125ms
+
+  part winter-light  harp  once  pp
+    1.4   A4   e
+    1.4&  D5   q
+    2.2   G4   q
+    2.3&  B4   e
+    2.4   A4   q
+    3.2   F#4  q
+    3.4   A4   e
+    3.4&  D5   q
+    4.2   G4   q  ppp
+    4.3&  B4   e  ppp
+    5.2   F#4  q  ppp
+
+  part winter-marks  harp  once  p
+    7.1   F#4  h  late 100ms
+    9.1   E3   s  late 100ms
+    9.1&  B3   h  late 325ms
+
+  part opc-hold  piano  once  pp
+    1.1   *
+    1.1   A2 A3 D4 E4  w+w
+
+  part step-keys  piano  once  pp
+    1.1   *
+    1.1   E3 B3 G#4  w  ppp
+    2.1   E3 B3 G4   w
+    2.3   E4         h
+    3.1   A2 G3      w
+    3.2   C#4        q
+    3.3   E4         q
+    3.4   A4         q
+    4.1   D3 F#4     w  pp
+    4.2   A3         q
+    4.2&  D4         q
+    4.3   A3         q
+    4.3&  D4         q
+    4.4   A3         q  ppp
+    4.4&  D4         e  ppp
+
+  part written-keys  piano  once  pp
+    1.1   F#4  q
+    1.3   E4   e   ppp
+    2.2   D4   q   pppp
+
+  part outline  piano  once  pp
+    1.1   *
+    1.1   D3 G4    w
+    2.1   E3 B3    w
+    2.3   D5       h
+    3.1   B2 F#4   w
+    3.3   B4       h
+    4.1   A2 D4    w
+    4.3   E4       h
+    5.1   A3 C#4   h
+
+  part sunset  piano  once  p
+    5.3&  D2 A3 F#4  h   late 125ms
+    6.2   D4         q
+    6.3   A4         h
+    7.1   F#2 D4     w
+    7.3   F#4        q
+    7.4   A4         q
+    8.1   G2 B4      h.
+    8.4   D5         q
+    9.1   E3 G4      h
+    9.3   B4         h
+    10.1  A2 E4      w
+    10.2& C#5        h   pp
+
+  part sunset-harp  harp  once  p
+    5.3&  D3 A3 D4 F#4 A4  h  roll s  late 125ms
+
+  part date-ticks  piano  once  pp
+    11.1& A4 e late 225ms
+    11.3  A4 e
+    11.4  A4 e
+    12.1  A4 e
+    12.2  A4 e
+    12.3  A4 e
+    12.4& A4 e ppp late 175ms
+
+  part product  piano  once  pp
+    13.3  A5   q  late 100ms
+    13.4  D6   e  late 100ms
+    14.1  F#5  h
+    14.3  A5   q  late 100ms
+    15.1  B5   h
+    15.3  E6   q  late 100ms
+
+  part other-work  cello  once  pp
+    14.3  B2   h  late 100ms
+    15.1  E3   h
+    15.3  B3   h
+    16.1  E3   e
+
+  part someone  harp  once  mp
+    15.3  G#5  q  late 300ms
+    16.1  F#5  q
+
+  part morning  piano  once  lead  p
+    17.4  F#5  h  late 350ms
+    18.2  E5   q  late 350ms
+    18.3  D5   q  late 350ms
+    18.4  E5   h. late 350ms
+    19.3  A4   q  late 350ms
+    19.4  D5   h  late 350ms
+    20.2  F#5  h  late 350ms
+
+  part morning-left  piano  once  pp
+    17.4  D3 A3    w  late 350ms
+    18.4  C#3 A3   w  late 350ms
+    19.4  B2 F#3   w  late 350ms
+
+  part answer  piano  once  lead  p
+    1.1&  E5  h   late 225ms
+    1.3&  A4  q
+    2.1&  D5  h+s late 25ms
+
+  part end-keys  piano  once  pp
+    1.1&  A2 D4  h   late 225ms
+    1.3&  C#4    q
+    2.1&  D2     h+s  ppp  late 25ms
+    2.1&  A3 D4  h+s  late 25ms
+
+  form  — film time in brackets
+    Sea  prelude  loudness -25.5  — [0:02] the real sea, the photo turns to paper
+      sea-drone, sea-wash, sea-glint, flow ppp 70% bars 4-4, pedal
+    Paint  paint  loudness -23.5  — [0:14] the painting develops from the glint
+      harp-arp pp, flow p 75%, cello-pad pp 55% bars 3-4, pedal
+    Title  motif  loudness -21.5  — [0:26] only the first bar of the tune; its E5 lands with the title at 0:27.5
+      motif, sparse p 85%-60%, cello-pad p>pp, pedal, breath
+    Winter  winter  loudness -24  — [0:38] 寒冬未尽
+      winter-thread, winter-light, winter-marks, fermata 6.3, fermata 9.4&, rit. from 12.4& to q = 40
+    Idle  theme  loudness -21  — [1:16] desk, room, 24 agents from 1:24.25
+      a tempo, idle-desk, tick pp 75% bars 2-6, agents-keys, agents-pizz
+    Sleep  sleep  loudness -21  — [1:40] 大睡理论: red line climbs, blue line stays
+      stream pp 70%, cello-pad pp 60%, red-line, blue-line bars 1-5, dawn-wash, violin-pad pppp bars 6-6, pedal
+    Dawn  dawn  loudness -23  — [1:58] three beats of G; 到底谁才是谁的奴隶呢 in silence
+      dawn-hold
+    Cards  cards  loudness -21  — [2:04] one pluck per project card
+      card-low, card-pizz, flow p 75% bars 2-3, flow-hi p 75% bars 4-4, flow2 p 75% bars 5-5, pedal
+    Market  market  loudness -20.5  — [2:19] 入场 2:21.25, crash 2:28, milestone 2:31
+      stream mp 85% bars 1-2, cello-short bars 1-3, sparse p bars 1-3, market-hits, pedal
+    Opc  opc  loudness -25  — [2:34] the flat line
+      opc-hold
+    Tokyo  tokyo  loudness -21  — [2:40]
+      tokyo-tune, pizz p 70% bars 1-1, sparse p 80%, pedal
+    Train  train  loudness -21  — [2:49] the sea from the train window
+      train-tune, violin-pad pp, harp-roll pp, sparse p 75%, pedal, rit. from 1.4a to q = 60
+    Fog  fog  loudness -23  — [2:52] 大室山, rain and fog
+      fog-cello, fog-keys
+    Kyoto  kyoto  loudness -20  — [2:56] 凶 → 大吉, Kyoto, Nagoya
+      a tempo, kyoto-tune, fortune, flow p 85% bars 2-6, cello-pad pp 70% bars 3-6, violin-pad pp bars 2-4, harp-roll p bars 2-5, kyoto-strings, pedal bars 2-6
+    Meals  meals  loudness -21.5  — [3:14] nine prints, nine plucks
+      deal-pizz, meal-keys, pedal, rit. from 4.4a to q = 60
+    Spring  spring  loudness -22.5  — [3:26] the dream: a classroom, the desk mate
+      spring-tune, spring-cello, sparkle, violin-pad pppp 70%, sparse pp 70% bars 2-4, pedal
+    Door  door  loudness -19.5  — [3:42] into E
+      a tempo, door, violin-pad p<mf, harp-roll p bars 1-1, sparse mp 80% bars 1-1, door-pedal
+    Dinner  theme in E  loudness -16.5  — [3:48] the only tutti
+      theme, violin-theme mf bars 1-5, flow mf bars 1-3, flow-hi mf bars 4-4, flow2 mf bars 5-6, stream mf 85% bars 3-4, cello-pad bars 1-6, violin-high p bars 1-4, harp-roll mf bars 1-2, dinner-close, dinner-cello, pedal bars 1-6, rit. from 8.4a to q = 60
+    After  after in E  loudness -26.5  — [4:12] the letter to her, one touch every four seconds
+      after-keys, after-cello
+    Step  step  loudness -25  — [4:40] the call
+      a tempo, step-keys
+    Written  written  loudness -31  — [4:52] dictation
+      written-keys
+    Hush  hush  — [5:04] the chat: only the typing
+      a tempo, pedal pppp bars 1-1, rit. from 6.4a to q = 60
+    Letter  letter-open  loudness -26.5  — [5:22] ChatGPT's letter: 亲爱的 Innei
+      letter-open
+    World  letter-world  loudness -24.5  — [5:30] 理解世界
+      sparse pp 70%, pedal
+    Turn  letter-turn  loudness -23.5  — [5:42] 爱与同频 · 职业与创造 · 关于未来
+      letter-tune, sparse pp 65%, cello-pad ppp 60% bars 4-10, pedal
+    Last  letter-last  loudness -24  — [6:22] 写在最后; five harp notes draw the staff
+      last-keys, letter-harp
+    Reveal  theme  loudness -20  — [6:42] the score page: the music was his all along
+      a tempo, theme mp, sparse mp 90% bars 1-4, flow p 75% bars 5-8, reveal-bow, pedal
+    Line  line  loudness -22.5  — [7:06] one line left
+      line-keys, pedal
+    Finale  coda  loudness -21  — [7:12] 三亚 · 明天以后
+      outline, sunset, sunset-harp, date-ticks, product, other-work, someone, morning, morning-left
+    End  end  loudness -24  — [8:12] 落款
+      answer, end-keys
+
+  perform off
+
+  mix  — playback balance; the score and MIDI ignore it
+    violin-theme   +13 dB  attack 200ms
+    violin-pad     +6 dB
+    red-line       +5 dB  attack 300ms
+    kyoto-strings  +10 dB  attack 250ms
+    pizz           +11 dB
+    agents-pizz    +11 dB
+    card-pizz      +11 dB
+    deal-pizz      +11 dB
+    sparkle        -4 dB
+    letter-harp    +2 dB
+
+  space  decay 2.8s  predelay 24ms  damp 6000 Hz  wet -11 dB
+  master  -20 LUFS  ceiling -1 dBTP
+    lowcut    35 Hz

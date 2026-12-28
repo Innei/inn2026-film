@@ -1,0 +1,10 @@
+import { chromium } from "playwright";
+const b = await chromium.launch({ channel: "chrome" }); const p = await b.newPage({ viewport: { width: 1440, height: 810 } });
+const errs = []; p.on("pageerror", (e) => errs.push(e.message));
+await p.goto("http://127.0.0.1:41730/?noplay"); await p.waitForFunction(() => document.body.classList.contains("ready"));
+const ticks = await p.$$eval("#prog s", (ss) => ss.map((s) => [s.dataset.at, s.textContent]));
+const s = (await p.$$("#prog s"))[4]; await s.hover(); await p.waitForTimeout(400);
+await p.screenshot({ path: "/tmp/chapters.png", clip: { x: 0, y: 700, width: 1440, height: 110 } });
+await s.click(); await p.waitForTimeout(200);
+console.log(JSON.stringify({ ticks, after: await p.evaluate(() => __cut.t ?? __cut.time?.()), time: await p.$eval("#time", (e) => e.textContent), errs }));
+await b.close();

@@ -1,0 +1,458 @@
+{
+ "title": "来路 · 电影版  The Road Behind (film cut)",
+ "piece": "来路 · 在真实与虚构之间",
+ "variant": null,
+ "seconds": 498.32129166666664,
+ "target": -20,
+ "ceiling": -1,
+ "integrated": -20.000551511933264,
+ "range": 12.524799898301694,
+ "truePeak": -0.9999962237887732,
+ "gain": 9.677962175756253,
+ "limiter": {
+  "maxReduction": 5.902256674663892,
+  "overOneDb": 0.32814583333333336
+ },
+ "sections": [
+  {
+   "mark": "Sea",
+   "label": "[0:02] the real sea, the photo turns to paper",
+   "start": 0,
+   "end": 12,
+   "target": -25.5,
+   "compensation": 1.71,
+   "measured": -24.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Paint",
+   "label": "[0:14] the painting develops from the glint",
+   "start": 12,
+   "end": 24,
+   "target": -23.5,
+   "compensation": 1.4,
+   "measured": -22.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Title",
+   "label": "[0:26] only the first bar of the tune; its E5 lands with the title at 0:27.5",
+   "start": 24,
+   "end": 36,
+   "target": -21.5,
+   "compensation": 2.64,
+   "measured": -20.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Winter",
+   "label": "[0:38] 寒冬未尽",
+   "start": 36,
+   "end": 74,
+   "target": -24,
+   "compensation": 4.34,
+   "measured": -22.88,
+   "diff": 1.12
+  },
+  {
+   "mark": "Idle",
+   "label": "[1:16] desk, room, 24 agents from 1:24.25",
+   "start": 74,
+   "end": 98,
+   "target": -21,
+   "compensation": 6.37,
+   "measured": -20.77,
+   "diff": 0.23
+  },
+  {
+   "mark": "Sleep",
+   "label": "[1:40] 大睡理论: red line climbs, blue line stays",
+   "start": 98,
+   "end": 116,
+   "target": -21,
+   "compensation": -1.39,
+   "measured": -19.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Dawn",
+   "label": "[1:58] three beats of G; 到底谁才是谁的奴隶呢 in silence",
+   "start": 116,
+   "end": 122,
+   "target": -23,
+   "compensation": 2.01,
+   "measured": -21.87,
+   "diff": 1.13
+  },
+  {
+   "mark": "Cards",
+   "label": "[2:04] one pluck per project card",
+   "start": 122,
+   "end": 137,
+   "target": -21,
+   "compensation": 3.97,
+   "measured": -19.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Market",
+   "label": "[2:19] 入场 2:21.25, crash 2:28, milestone 2:31",
+   "start": 137,
+   "end": 152,
+   "target": -20.5,
+   "compensation": 1.22,
+   "measured": -19.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Opc",
+   "label": "[2:34] the flat line",
+   "start": 152,
+   "end": 158,
+   "target": -25,
+   "compensation": 7.73,
+   "measured": -24.01,
+   "diff": 0.99
+  },
+  {
+   "mark": "Tokyo",
+   "label": "[2:40]",
+   "start": 158,
+   "end": 167,
+   "target": -21,
+   "compensation": 3.12,
+   "measured": -19.85,
+   "diff": 1.15
+  },
+  {
+   "mark": "Train",
+   "label": "[2:49] the sea from the train window",
+   "start": 167,
+   "end": 170,
+   "target": -21,
+   "compensation": -0.43,
+   "measured": -19.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Fog",
+   "label": "[2:52] 大室山, rain and fog",
+   "start": 170,
+   "end": 174,
+   "target": -23,
+   "compensation": 0.49,
+   "measured": -21.87,
+   "diff": 1.13
+  },
+  {
+   "mark": "Kyoto",
+   "label": "[2:56] 凶 → 大吉, Kyoto, Nagoya",
+   "start": 174,
+   "end": 192,
+   "target": -20,
+   "compensation": -3.08,
+   "measured": -18.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Meals",
+   "label": "[3:14] nine prints, nine plucks",
+   "start": 192,
+   "end": 204,
+   "target": -21.5,
+   "compensation": 6.03,
+   "measured": -20.37,
+   "diff": 1.13
+  },
+  {
+   "mark": "Spring",
+   "label": "[3:26] the dream: a classroom, the desk mate",
+   "start": 204,
+   "end": 220,
+   "target": -22.5,
+   "compensation": 2.69,
+   "measured": -21.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Door",
+   "label": "[3:42] into E",
+   "start": 220,
+   "end": 226,
+   "target": -19.5,
+   "compensation": -3.81,
+   "measured": -18.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Dinner",
+   "label": "[3:48] the only tutti",
+   "start": 226,
+   "end": 250,
+   "target": -16.5,
+   "compensation": -4.78,
+   "measured": -15.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "After",
+   "label": "[4:12] the letter to her, one touch every four seconds",
+   "start": 250,
+   "end": 278,
+   "target": -26.5,
+   "compensation": 2.35,
+   "measured": -25.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Step",
+   "label": "[4:40] the call",
+   "start": 278,
+   "end": 290,
+   "target": -25,
+   "compensation": 3.97,
+   "measured": -23.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Written",
+   "label": "[4:52] dictation",
+   "start": 290,
+   "end": 302,
+   "target": -31,
+   "compensation": 5.18,
+   "measured": -29.88,
+   "diff": 1.12
+  },
+  {
+   "mark": "Hush",
+   "label": "[5:04] the chat: only the typing",
+   "start": 302,
+   "end": 320,
+   "target": null,
+   "compensation": 5.18,
+   "measured": null,
+   "diff": null
+  },
+  {
+   "mark": "Letter",
+   "label": "[5:22] ChatGPT's letter: 亲爱的 Innei",
+   "start": 320,
+   "end": 328,
+   "target": -26.5,
+   "compensation": 9.01,
+   "measured": -25.37,
+   "diff": 1.13
+  },
+  {
+   "mark": "World",
+   "label": "[5:30] 理解世界",
+   "start": 328,
+   "end": 340,
+   "target": -24.5,
+   "compensation": 7.3,
+   "measured": -23.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Turn",
+   "label": "[5:42] 爱与同频 · 职业与创造 · 关于未来",
+   "start": 340,
+   "end": 380,
+   "target": -23.5,
+   "compensation": 4.34,
+   "measured": -22.36,
+   "diff": 1.14
+  },
+  {
+   "mark": "Last",
+   "label": "[6:22] 写在最后; five harp notes draw the staff",
+   "start": 380,
+   "end": 400,
+   "target": -24,
+   "compensation": 0.47,
+   "measured": -22.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Reveal",
+   "label": "[6:42] the score page: the music was his all along",
+   "start": 400,
+   "end": 424,
+   "target": -20,
+   "compensation": 1.81,
+   "measured": -18.86,
+   "diff": 1.14
+  },
+  {
+   "mark": "Line",
+   "label": "[7:06] one line left",
+   "start": 424,
+   "end": 430,
+   "target": -22.5,
+   "compensation": 4.76,
+   "measured": -21.37,
+   "diff": 1.13
+  },
+  {
+   "mark": "Finale",
+   "label": "[7:12] 三亚 · 明天以后",
+   "start": 430,
+   "end": 490,
+   "target": -21,
+   "compensation": 5.94,
+   "measured": -19.95,
+   "diff": 1.05
+  },
+  {
+   "mark": "End",
+   "label": "[8:12] 落款",
+   "start": 490,
+   "end": 498.32129166666664,
+   "target": -24,
+   "compensation": 3.95,
+   "measured": -22.86,
+   "diff": 1.14
+  }
+ ],
+ "seams": [
+  {
+   "from": "Sea",
+   "to": "Paint",
+   "time": 11.9,
+   "dip": 8.8,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "Winter",
+   "to": "Idle",
+   "time": 73.9,
+   "dip": 29,
+   "sounding": []
+  },
+  {
+   "from": "Dawn",
+   "to": "Cards",
+   "time": 121.9,
+   "dip": 55.8,
+   "sounding": []
+  },
+  {
+   "from": "Market",
+   "to": "Opc",
+   "time": 151.8,
+   "dip": 9.3,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "Opc",
+   "to": "Tokyo",
+   "time": 157.9,
+   "dip": 41.4,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "Tokyo",
+   "to": "Train",
+   "time": 166.9,
+   "dip": 8.3,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "Meals",
+   "to": "Spring",
+   "time": 204.15,
+   "dip": 12.8,
+   "sounding": [
+    "violins"
+   ]
+  },
+  {
+   "from": "Dinner",
+   "to": "After",
+   "time": 249.75,
+   "dip": 19.8,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "After",
+   "to": "Step",
+   "time": 277.75,
+   "dip": 94.7,
+   "sounding": []
+  },
+  {
+   "from": "Hush",
+   "to": "Letter",
+   "time": 319.75,
+   "dip": 84.3,
+   "sounding": []
+  },
+  {
+   "from": "Letter",
+   "to": "World",
+   "time": 327.9,
+   "dip": 20.6,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "World",
+   "to": "Turn",
+   "time": 339.9,
+   "dip": 11.6,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "Line",
+   "to": "Finale",
+   "time": 429.9,
+   "dip": 11.4,
+   "sounding": [
+    "piano"
+   ]
+  },
+  {
+   "from": "Finale",
+   "to": "End",
+   "time": 490.25,
+   "dip": 18.3,
+   "sounding": []
+  }
+ ],
+ "credits": [
+  {
+   "sound": "piano",
+   "credit": "Salamander Grand Piano by Alexander Holm (CC BY 3.0)"
+  },
+  {
+   "sound": "cello",
+   "credit": "VSCO 2 Community Edition by Versilian Studios (CC0)"
+  },
+  {
+   "sound": "violins",
+   "credit": "VSCO 2 Community Edition by Versilian Studios (CC0)"
+  },
+  {
+   "sound": "harp",
+   "credit": "VSCO 2 Community Edition by Versilian Studios (CC0)"
+  },
+  {
+   "sound": "violins pizz.",
+   "credit": "VSCO 2 Community Edition by Versilian Studios (CC0)"
+  }
+ ]
+}
