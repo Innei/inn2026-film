@@ -3,17 +3,72 @@ import { Ink } from "./ink.js";
 import { compose, DURATION, CUES, IMAGES, LINES, AT } from "./film.js";
 import { ASK, REPLY, LETTER } from "./acts/dream.js";
 import { Cues } from "./audio.js";
+import { SIZES, USAGE } from "./assets.js";
 const $ = (s) => document.querySelector(s);
 const frame = $("#frame"), glc = $("#gl"), inkc = $("#ink"), cues = new Cues(CUES);
 const plates = new Plates(glc), ink = new Ink(inkc);
 const tex = {}, size = {}, F = { w: 0, h: 0, top: 0, dpr: 1 };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 
-function loadImage(name, url) {
-  return new Promise((ok, no) => { const i = new Image(); i.decoding = "async";
-    i.onload = () => { tex[name] = plates.texture(i); size[name] = [i.naturalWidth, i.naturalHeight]; ok(); };
-    i.onerror = () => { console.warn("missing image", url); ok(); }; i.src = url; });
+// Streaming: only what is on screen now or in the next AHEAD seconds is decoded and on the GPU; anything not needed
+// between KEEP_BEHIND seconds ago and KEEP_AHEAD seconds from now is released. iOS Safari kills a tab that holds the
+// whole film (≈ 0.8 GB of textures), so the working set has to follow the clock.
+Object.assign(size, SIZES);
+const AHEAD = 12, KEEP_BEHIND = 3, KEEP_AHEAD = 16, MAX_LOADS = 3;
+// textures no bigger than the screen needs (phones: at most 1600 px); the score page keeps its size, the film zooms into one staff
+const TOUCH = matchMedia("(pointer: coarse)").matches, FULL = new Set(["score"]);
+const texCap = () => Math.min(TOUCH ? 1600 : 2048, Math.max(1024, Math.ceil(Math.max(F.w, F.h * 2.39) * F.dpr * 1.3)));
+const held = {}, loading = new Map(), pending = [];
+const isImage = (n) => n in IMAGES;
+const usedIn = (n, a, b) => (USAGE[n] || []).some(([x, y]) => y >= a && x <= b);
+async function decode(url, cap) {
+  const blob = await (await fetch(url)).blob();
+  let img = null;
+  if (self.createImageBitmap) try { img = await createImageBitmap(blob); } catch {}
+  if (!img) img = await new Promise((ok, no) => { const i = new Image(), u = URL.createObjectURL(blob); i.onload = () => { URL.revokeObjectURL(u); ok(i); }; i.onerror = no; i.src = u; });
+  const w = img.width || img.naturalWidth, h = img.height || img.naturalHeight, s = Math.min(1, cap / Math.max(w, h));
+  if (s >= 1) return img;
+  const c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  if (img.close) img.close(); else img.src = "";
+  return c;
 }
+async function fetchAsset(n) {
+  if (isImage(n)) {
+    // size[] keeps the manifest's full size: the acts lay out by it, whatever the texture resolution
+    const img = await decode(IMAGES[n], FULL.has(n) ? 1e9 : texCap());
+    tex[n] = plates.texture(img);
+    if (img.close) img.close(); else if (img.getContext) img.width = img.height = 0; else img.src = "";
+  } else await ink.load(n, LINES[n]);
+  held[n] = true;
+}
+function release(n) {
+  if (!held[n]) return;
+  if (isImage(n)) { plates.gl.deleteTexture(tex[n]); delete tex[n]; } else ink.release(n);
+  delete held[n];
+}
+function pump() {
+  while (loading.size < MAX_LOADS && pending.length) {
+    const n = pending.shift();
+    if (held[n] || loading.has(n)) continue;
+    const p = fetchAsset(n).catch((e) => console.warn("asset", n, e)).finally(() => { loading.delete(n); pump(); });
+    loading.set(n, p);
+  }
+}
+// what the film needs in [a, b], nearest first
+function want(a, b) {
+  const out = [];
+  for (const n of Object.keys(USAGE)) { const iv = USAGE[n].find(([x, y]) => y >= a && x <= b); if (iv) out.push([Math.max(iv[0], a), n]); }
+  return out.sort((x, y) => x[0] - y[0]).map(([, n]) => n);
+}
+function stream(t0) {
+  for (const n of Object.keys(held)) if (!usedIn(n, t0 - KEEP_BEHIND, t0 + KEEP_AHEAD)) release(n);
+  pending.length = 0;
+  for (const n of want(t0 - 1, t0 + AHEAD)) if (!held[n] && !loading.has(n)) pending.push(n);
+  pump();
+}
+// resolves when everything on screen in the next `secs` seconds is in memory
+function ready(t0, secs) { stream(t0); return Promise.all(want(t0, t0 + secs).map((n) => loading.get(n)).filter(Boolean)); }
 function layout() {
   const vw = innerWidth, vh = innerHeight;
   let w = vw, h = vw / 2.39;
@@ -80,7 +135,7 @@ function drawTitle(s) { titleEl.style.opacity = s ? s.a : 0; if (s) { titleEl.st
 function draw(tm) {
   const s = compose(t, tm, F, size);
   plates.begin(F.w, F.h, F.dpr, s.bg);
-  for (const p of s.plates) plates.draw({ ...p, tex: tex[p.name], tm });
+  for (const p of s.plates) if (!p.name || tex[p.name]) plates.draw({ ...p, tex: tex[p.name], tm });
   plates.draw({ kind: 2, rect: [0, 0, F.w, F.h], a: s.grain, sat: 0.55, tm });
   ink.begin(F.w, F.h, F.dpr);
   for (const r of s.rects) ink.rect(r.x, r.y, r.w, r.h, r);
@@ -105,13 +160,17 @@ function draw(tm) {
   const ch = CHAPTERS.filter(([at]) => t >= at).pop();
   time.textContent = (ch ? ch[1] + "　" : "") + fmt(t) + " / " + fmt(DURATION);
 }
+let lastStream = 0, stalled = false;
 function loop(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
-  if (playing) {
+  if (now - lastStream > 250) { stream(t); lastStream = now; }
+  // like a video buffering: if what is on screen in the next half second hasn't arrived, the clock waits for it
+  stalled = playing && want(t, t + 0.5).some((n) => !held[n]);
+  if (playing && !stalled) {
     t += dt;
     if (t >= DURATION) { t = DURATION; pause(); }
   }
-  const drift = cues.sync(t, playing, now);
+  const drift = cues.sync(t, playing && !stalled, now);
   if (drift != null && Math.abs(drift) < 0.3) t += drift * 0.1;
   draw(now / 1000);
   requestAnimationFrame(loop);
@@ -122,7 +181,7 @@ function play() {
   $("#hint").style.opacity = 0;
 }
 function pause() { playing = false; cues.stop(); document.body.classList.add("paused"); }
-function seek(v) { if (playing) pause(); t = clamp(v, 0, DURATION); }
+function seek(v) { if (playing) pause(); t = clamp(v, 0, DURATION); stream(t); }
 
 frame.addEventListener("click", (e) => { if (!started) return; e.stopPropagation(); playing ? pause() : play(); });
 $("#hint").addEventListener("click", (e) => { e.stopPropagation(); play(); });
@@ -148,13 +207,10 @@ let idleT; function idle() { document.body.classList.remove("idle"); clearTimeou
 addEventListener("resize", layout);
 
 layout();
-await Promise.all([
-  ...Object.entries(IMAGES).map(([n, u]) => loadImage(n, u)),
-  ...Object.entries(LINES).map(([n, u]) => ink.load(n, u)),
-]);
+await ready(t, 8);
 document.body.classList.add("ready", "paused");
 // try to start with sound; browsers that need a gesture first keep the 「点击开始」 prompt
 if (!q.has("t") && !q.has("noplay")) cues.unlock().then((ok) => { if (ok && !started) play(); });
-window.__cut = { seek, play, pause, unlock: () => cues.unlock(), get t() { return t; }, get playing() { return playing; }, get audioOK() { return cues.ok; },
+window.__cut = { held: () => Object.keys(held), gpuMB: () => Object.keys(held).filter(isImage).reduce((s, n) => { const k = FULL.has(n) ? 1 : Math.min(1, texCap() / Math.max(...size[n])); return s + size[n][0] * size[n][1] * k * k * 5.33; }, 0) / 1048576, seek, play, pause, unlock: () => cues.unlock(), get t() { return t; }, get playing() { return playing; }, get audioOK() { return cues.ok; },
   get audioFilm() { const i = cues.els.findIndex((a) => !a.paused); return i < 0 ? null : CUES[i].at + cues.els[i].currentTime - CUES[i].from; } };
 requestAnimationFrame(loop);

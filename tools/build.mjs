@@ -4,7 +4,11 @@ import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, statSync } from "no
 import { dirname, join } from "node:path";
 const root = new URL("..", import.meta.url).pathname, out = join(root, "dist");
 const { IMAGES, LINES, CUES } = await import(join(root, "film.js"));
-const STATIC = ["index.html", "main.js", "film.js", "audio.js", "gl.js", "ink.js", "music/hits.js", "favicon.svg", "favicon-32.png",
+// the player streams by assets.js (tools/manifest.mjs); it must know every image
+const { SIZES } = await import(join(root, "assets.js"));
+const stale = Object.keys(IMAGES).filter((n) => !SIZES[n]);
+if (stale.length) { console.error("assets.js is stale, run node tools/manifest.mjs:", stale.join(", ")); process.exit(1); }
+const STATIC = ["index.html", "main.js", "film.js", "audio.js", "gl.js", "ink.js", "assets.js", "music/hits.js", "favicon.svg", "favicon-32.png",
   "apple-touch-icon.png", "icon-512.png", "og.jpg", "site.webmanifest", "robots.txt", "sitemap.xml", "_headers",
   "assets/photos/sanya-sea.jpg", // the photo inside 真实 in the title
   ...readdirSync(join(root, "acts")).filter((f) => f.endsWith(".js")).map((f) => "acts/" + f)];

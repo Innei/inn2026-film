@@ -35,7 +35,7 @@ void main(){
 }`;
 export class Plates {
   constructor(canvas) {
-    const gl = (this.gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: true }));
+    const gl = (this.gl = canvas.getContext("webgl2", { premultipliedAlpha: true, antialias: false }));
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o);
       if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const p = (this.p = gl.createProgram());

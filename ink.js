@@ -4,8 +4,9 @@ const clamp = (x) => Math.max(0, Math.min(1, x));
 export class Ink {
   constructor(canvas) { this.c = canvas; this.g = canvas.getContext("2d"); this.d = {}; this.cache = {}; }
   async load(name, url) { this.d[name] = await (await fetch(url)).json(); }
+  release(name) { delete this.d[name]; for (const k of Object.keys(this.cache)) if (k.startsWith(name + "|")) delete this.cache[k]; }
   buckets(name, f) {
-    const id = name + f.join();
+    const id = name + "|" + f.join();
     if (this.cache[id]) return this.cache[id];
     const { w, h, rings } = this.d[name], asp = w / h;
     const out = Array.from({ length: N }, () => new Path2D());
