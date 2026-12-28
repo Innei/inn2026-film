@@ -48,7 +48,7 @@ export const IMAGES = Object.fromEntries([
   ...[...PRINTS, "215-31"].map((n) => [n, `assets/photos/${n}.jpg`]),
   ["classroom", "assets/classroom.jpg"], ["dinner", "assets/dinner.jpg"], ...Object.entries(PROLOGUE.images), ...Object.entries(IDLE.images), ...Object.entries(MAKER.images), ...Object.entries(ABROAD.images), ...Object.entries(LAIWU.images), ...Object.entries(FINALE.images), ...Object.entries(WINTER.images),
 ]);
-export const LINES = { gyudon: "lines/gyudon.json", classroom: "lines/classroom.json", dinner: "lines/dinner.json", ...PROLOGUE.lines, ...IDLE.lines, ...ABROAD.lines, ...FINALE.lines };
+export const LINES = { gyudon: "lines/gyudon.json", classroom: "lines/classroom.json", dinner: "lines/dinner.json", ...PROLOGUE.lines, ...IDLE.lines, ...ABROAD.lines, ...FINALE.lines, ...LAIWU.lines };
 
 export function compose(t, tm, F, size) {
   const out = { bg: [0.02, 0.02, 0.02], plates: [], inks: [], segs: [], wisps: [], sparks: [], polys: [], texts: [], wins: [], chat: { a: 0, scale: 1 },
