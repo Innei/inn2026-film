@@ -57,18 +57,12 @@ export class Ink {
     g.moveTo(x - r * 4, y); g.lineTo(x + r * 4, y); g.moveTo(x, y - r * 2.4); g.lineTo(x, y + r * 2.4); g.stroke();
     g.globalCompositeOperation = "source-over";
   }
-  text(s, x, y, o = {}) {
-    if (!(o.alpha > 0)) return;
+  pill(x, y, w, h, color, alpha, border) {
+    if (!(alpha > 0)) return;
     const g = this.g, d = this.dpr;
-    g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = o.alpha; g.fillStyle = o.color || "#2b2520";
-    g.font = `${o.weight || 400} ${o.size || 14}px ${o.font || '"PingFang SC", -apple-system, sans-serif'}`;
-    g.textAlign = o.align || "left"; g.textBaseline = o.base || "middle";
-    if (o.draw != null) {
-      // written in pencil: the outline drawn on, stroke by stroke
-      const L = (o.size || 14) * 14;
-      g.setLineDash([L]); g.lineDashOffset = L * (1 - Math.max(0, Math.min(1, o.draw))); g.strokeStyle = o.color || "#2b2520"; g.lineWidth = o.lw || 1.4; g.lineJoin = "round";
-      g.strokeText(s, x, y); g.setLineDash([]);
-    } else if (o.rotate) { g.translate(x, y); g.rotate(o.rotate); g.fillText(s, 0, 0); } else g.fillText(s, x, y);
+    g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = alpha;
+    g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fillStyle = color; g.fill();
+    if (border) { g.strokeStyle = border; g.lineWidth = 1; g.stroke(); }
     g.globalAlpha = 1;
   }
   rect(x, y, w, h, o = {}) {
@@ -94,8 +88,6 @@ export class Ink {
     g.beginPath(); g.moveTo(x, y + bar); g.lineTo(x + w, y + bar); g.globalAlpha = o.alpha * 0.5; g.stroke();
     g.globalAlpha = o.alpha; g.fillStyle = c;
     for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x + bar * 0.5 + i * bar * 0.42, y + bar / 2, bar * 0.1, 0, 7); g.globalAlpha = o.alpha * 0.55; g.fill(); }
-    g.globalAlpha = o.alpha * 0.92; g.font = `500 ${bar * 0.5}px "PingFang SC", -apple-system, sans-serif`; g.textBaseline = "middle"; g.textAlign = "left";
-    g.save(); g.beginPath(); g.rect(x, y, w - bar * 1.2, bar); g.clip(); g.fillText(o.title, x + bar * 1.75, y + bar * 0.53); g.restore();
     g.globalAlpha = o.alpha * (0.45 + 0.55 * Math.pow(Math.max(0, Math.sin(o.tm * 3 + x)), 4));
     g.fillStyle = o.dot || "#9fd8a8"; g.beginPath(); g.arc(x + w - bar * 0.6, y + bar / 2, bar * 0.13, 0, 7); g.fill();
     const lh = Math.max(5, bar * 0.62), n = Math.min(o.lines, Math.floor((h - bar - lh * 0.5) / lh));

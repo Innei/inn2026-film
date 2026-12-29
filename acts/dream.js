@@ -1,6 +1,6 @@
 // Act 3 → 4 (meals → dream → dinner → letter) and the chat used again in 记忆的残片.
-// This is the approved 56-second sample, unchanged; film.js plays it through a time warp to fit the music.
-export const DURATION = 56;
+// The sample clock drives the shared objects. Shot changes and the letter use elapsed seconds on the score.
+import { hits, warp } from "./timing.js";
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, b) => clamp((t - a) / (b - a));
 const io = (x) => x * x * (3 - 2 * x);
@@ -26,13 +26,13 @@ export const SUBS = [
   [27.0, 31.2, "春天的时候做了一个梦，梦到了初中时候的场景。"],
   [31.6, 35.6, "醒来之后，想起了初中和我同班两年、做过一阵同桌的女生。"],
   [41.0, 45.4, "和她聊天、吃饭都很轻松，不用去想下一句该说些什么。"],
-  [45.8, 49.4, "基本上每次都是我主动去找她聊天，约她出来吃饭。"],
-  [49.6, 52.0, "后来也就放弃了。"],
+  [45.8, 50.3, "基本上每次都是我主动去找她聊天，约她出来吃饭。"],
+  [50.6, 51.6, "后来也就放弃了。"],
 ];
 export const CAPS = [
   [0.4, 9.8, "2026.12　三亚"],
   [10.2, 19.0, "2026.06 — 09　东京 · 关西"],
-  [25.6, 35.4, "春天　梦"],
+  [26.5, 35.4, "春天　梦"],
   [39.8, 51.0, "那几个月"],
 ];
 export const LETTER = [[52.8, "谢谢你那几个月陪我吃的那些饭。"], [53.7, "认识你挺好的。"], [54.6, "祝你一直开心快乐。"]];
@@ -45,7 +45,25 @@ export const REPLY = [
   [7.9, "五月　重温《命运石之门 0》"],
 ];
 
-function compose(t, tm, F, size) {
+// Keep the shared-object drawing in sample coordinates, anchored to the actual attacks.
+const plucks = hits("dream", "deal-pizz");
+const meals = hits("dream", "meal-keys");
+const spring = hits("dream", "spring-tune");
+const door = hits("dream", "door");
+const dinner = hits("dream", "theme");
+const after = hits("dream", "after-keys").filter((v, i, notes) => i === 0 || v - notes[i - 1] > 0.3);
+const storyWarp = warp([
+  ...plucks.map((at, i) => [at, DEAL[i]]),
+  [meals[1], 14.75], [meals[2], 18.4], [meals[4], 22.4],
+  // Hold the shared object for one bar. The two chopsticks converge under the
+  // chapter heading, then the new room grows from the point of the pencil.
+  [12, 23.9], [15, 25.95], [spring[0], 26.4], [spring[4], 31.4], [door[0], 35.6],
+  [dinner[0], 39.6], [dinner[3], 43.6], [dinner[10], 47.4], [dinner[16], 50.8],
+  [after[0], 51.4], ...LETTER.map(([sample], i) => [after[i + 1], sample]), [86, 56],
+]);
+const memories = [[after[1], "dinner", 0.26, 0.73], [after[2], "classroom", 0.33, 0.55], [after[3], "sea", 0.4, 0.42]];
+
+function compose(t, tm, F, size, elapsed) {
   const W = F.w, H = F.h;
   const cover = (name, s, u, v) => {
     const [iw, ih] = size[name], sc = Math.max(W / iw, H / ih) * s, w = iw * sc, h = ih * sc;
@@ -56,7 +74,7 @@ function compose(t, tm, F, size) {
   const plates = [], inks = [], segs = [], wisps = [];
   let bg = [0.02, 0.02, 0.02];
 
-  // 1 · 问 — the chat (DOM), on black
+  // 1 · 问 — the chat, on black
   const chat = { a: 1 - ramp(t, 9.5, 10.7), scale: 1 - 0.03 * ramp(t, 9.5, 10.7) };
 
   // 2 · 饭 — prints dealt onto a dark table, the last one becomes the frame
@@ -66,12 +84,14 @@ function compose(t, tm, F, size) {
   const fadeOthers = 1 - ramp(t, 15.8, 17.4);
   PRINTS.forEach((name, i) => {
     const t0 = DEAL[i]; if (t < t0 || fadeOthers <= 0) return;
-    const e = out3(ramp(t, t0, t0 + 0.65)), [iw, ih] = size[name];
+    // A drum-like attack needs a visible print immediately, even on the long first beat.
+    const age = elapsed - plucks[i];
+    const e = out3(ramp(age, 0, 0.32)), [iw, ih] = size[name];
     const ph = H * (ih > iw ? 0.66 : 0.56), pw = ph * (iw / ih), sc = lerp(1.07, 1, e);
     const [cx, cy, deg] = SPOTS[i];
     const rot = ((deg + (1 - e) * (i % 2 ? 9 : -9)) * Math.PI) / 180;
-    const x = cx * W - (pw * sc) / 2, y = cy * H - (ph * sc) / 2 + (1 - e) * 0.9 * H;
-    const a = ramp(t, t0, t0 + 0.06) * fadeOthers;
+    const x = cx * W - (pw * sc) / 2, y = cy * H - (ph * sc) / 2 + (1 - e) * 0.34 * H;
+    const a = ramp(age, 0, 0.05) * fadeOthers;
     plates.push({ kind: 1, rect: [x + 0.01 * H - 8, y + 0.022 * H - 8, pw * sc + 16, ph * sc + 16], rot, a });
     plates.push({ name, rect: [x, y, pw * sc, ph * sc], rot, a, border: 0.022 });
   });
@@ -97,24 +117,30 @@ function compose(t, tm, F, size) {
   const paper = ramp(t, 19.8, 22.0);
   if (paper > 0) plates.push({ kind: 3, rect: [0, 0, W, H], a: paper });
   if (gRect && t >= 19.6) {
-    const p = ramp(t, 19.8, 22.4) * (1 - ramp(t, 22.9, 24.7));
+    const p = ramp(t, 19.8, 22.4) * (1 - ramp(t, 22.9, 24.2));
     inks.push({ name: "gyudon", rect: gRect, p, f: [0.75, 0.65], lw: 1.05 });
   }
 
   // classroom
-  const cRect = cover("classroom", 1.07 - 0.07 * io(ramp(t, 24, 36)), 0.5, lerp(0.53, 0.5, ramp(t, 24, 36)));
+  const cRect = elapsed >= spring[5] && elapsed < spring[8] ? cover("classroom", 1.62, 0.31, 0.4)
+    : elapsed >= spring[8] && elapsed < door[0] ? cover("classroom", 1.84, 0.55, 0.73)
+    : cover("classroom", 1.07 - 0.07 * io(ramp(t, 24, 36)), 0.5, lerp(0.53, 0.5, ramp(t, 24, 36)));
   const pencilF = [0.664, 0.69];
   if (t >= 23.2 && t < 39) {
     const P = ramp(t, 26.4, 31.4) * (1 - ramp(t, 35.6, 37.6));
     if (P > 0) plates.push({ name: "classroom", rect: cRect, a: 1, p: P, f: pencilF, swa: 1, sw: SW_CLASS });
-    const lp = ramp(t, 24.0, 27.0) * (1 - ramp(t, 37.0, 38.8));
+    const lp = ramp(t, 25.8, 27.0) * (1 - ramp(t, 37.0, 38.8));
     const la = 1 - 0.88 * ramp(t, 29.4, 31.6) * (1 - ramp(t, 35.4, 36.4));
     inks.push({ name: "classroom", rect: cRect, p: lp, f: pencilF, alpha: la, lw: 1.05 });
   }
 
   // dinner
-  const dRect = cover("dinner", 1 + 0.045 * ramp(t, 38, 56), 0.5, 0.55);
-  if (t >= 37.6) {
+  // Her gesture, his response, the meal between them. Re-establish both places before hers fades.
+  const dRect = elapsed >= dinner[4] && elapsed < dinner[6] ? cover("dinner", 1.85, 0.82, 0.56)
+    : elapsed >= dinner[6] && elapsed < dinner[9] ? cover("dinner", 1.88, 0.2, 0.62)
+    : elapsed >= dinner[9] && elapsed < dinner[12] ? cover("dinner", 1.66, 0.52, 0.76)
+    : cover("dinner", 1 + 0.045 * ramp(t, 38, 56), 0.5, 0.55);
+  if (t >= 37.6 && t < 53.4) {
     const P1 = ramp(t, 39.6, 43.6);
     const fHis = t >= 47.2;
     const P = fHis ? 1 - 0.44 * io(ramp(t, 47.4, 50.8)) - 0.56 * ramp(t, 51.0, 53.0) : P1;
@@ -122,8 +148,24 @@ function compose(t, tm, F, size) {
     const lp = ramp(t, 37.8, 40.2) * (1 - ramp(t, 51.4, 53.4));
     const la = 1 - 0.86 * ramp(t, 42, 44) * (1 - 0.9 * ramp(t, 47.2, 48.6));
     inks.push({ name: "dinner", rect: dRect, p: lp, f: fHis ? [0.1, 0.76] : [0.5, 0.72], alpha: la, lw: 1.05 });
-    const steam = ramp(t, 42.5, 44.5) * (1 - ramp(t, 47.6, 49.5));
-    for (const p of [[0.29, 0.6], [0.53, 0.62], [0.76, 0.59]]) { const q = at(dRect, p); wisps.push([q[0], q[1], H * 0.16, steam * 0.55]); }
+    const steam = ramp(t, 42.5, 43.6) * (1 - ramp(t, 47.6, 49.5));
+    for (const p of [[0.29, 0.6], [0.53, 0.62], [0.76, 0.59]]) { const q = at(dRect, p); wisps.push([q[0], q[1], dRect[3] * 0.16, steam * 0.85]); }
+  }
+
+  // The small piano chords bring the places back, one sketch at a time, underneath the letter.
+  if (elapsed >= after[1]) {
+    for (const [start, name, u, v] of memories) {
+      const age = elapsed - start, hold = name === "sea" ? 7 : after[2] - after[1];
+      if (age < 0 || age >= hold + 1) continue;
+      inks.push({ name, rect: cover(name, 1.5 - 0.42 * io(ramp(age, 0, hold)), u, v),
+        f: [u, v], p: ramp(age, 0, 2.5), alpha: (W < 700 ? 0.13 : 0.21) * (1 - ramp(age, hold - 1, hold + 1)) });
+    }
+    // A short stroke turns into the two endpoints of the next act's phone call.
+    const half = W * 0.14 * io(ramp(elapsed, after[4], after[6])) * (1 - io(ramp(elapsed, 82, 86)));
+    if (half > 0) {
+      const y = H * lerp(0.68, 0.5, io(ramp(elapsed, 82, 86)));
+      segs.push({ a: [W / 2 - half, y], b: [W / 2 + half, y], lw: 1.4, alpha: 0.8 });
+    }
   }
 
   // the one object that crosses every scene: chopsticks → pencil → two pairs of chopsticks
@@ -151,17 +193,18 @@ function compose(t, tm, F, size) {
     bg, plates, inks, segs, wisps, chat,
     sub: sub ? { text: sub[2], a: fadeIn(sub[0], sub[1]) } : null,
     cap: cap ? { text: cap[2], a: fadeIn(cap[0], cap[1]) } : null,
-    letter: LETTER.map(([a]) => ramp(t, a, a + 1.1)),
+    letter: LETTER.map(([a]) => ramp(t, a, a + 0.18) * (1 - ramp(elapsed, 82, 84))),
     grain: t < 10 ? 0.05 : 0.09,
   };
 }
 
 // part "story": prints → dream → dinner → letter.  part "chat": the chat on black.
-export function dream(t, tm, F, size, part) {
-  const s = compose(t, tm, F, size);
+export function dream(elapsed, tm, F, size, part) {
+  const t = part === "chat" ? elapsed : storyWarp(elapsed);
+  const s = compose(t, tm, F, size, elapsed);
   if (part === "chat") {
     const keepSub = s.sub && s.sub.text === SUBS[0][2], keepCap = s.cap && s.cap.text === CAPS[0][2];
-    return { bg: [0.02, 0.02, 0.02], plates: [], inks: [], segs: [], wisps: [], chat: s.chat,
+    return { bg: [0.02, 0.02, 0.02], plates: [], inks: [], segs: [], wisps: [], chat: { ...s.chat, time: t },
       sub: keepSub ? s.sub : null, cap: keepCap ? s.cap : null, grain: 0.05 };
   }
   s.chat = { a: 0, scale: 1 };

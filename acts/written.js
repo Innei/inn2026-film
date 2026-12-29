@@ -1,3 +1,4 @@
+import { hits } from "./timing.js";
 // 字里行间的我 — the flat line of the call becomes the line he dictates on. The year's sections come out as he says
 // them, out of order and loose; then they are put in order, the way AI tidies what he said. Then the page goes dark
 // into the chat.
@@ -6,7 +7,7 @@ const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, b) => clamp((t - a) / (b - a));
 const io = (x) => x * x * (3 - 2 * x);
 const lerp = (a, b, k) => a + (b - a) * k;
-const INK = "#2b2520", SERIF = '"Songti SC", "STSong", serif';
+const INK = "#2b2520", SERIF = "serif";
 const SUBS = [
   [0.4, 5.4, "现在还能分得清哪些是自己写的，哪些是 AI 辅助写的吗？"],
   [5.8, 11.0, "就比如这篇年终总结，很多内容都是我自己口述，再交给 AI 去整理的。"],
@@ -16,7 +17,9 @@ const HEADS = ["寒冬未尽", "被偷走的闲暇", "字里行间的我", "虚�
 // the order he says them in, and where each lands loose on the page
 const SAID = [4, 0, 8, 5, 1, 9, 3, 6, 2, 7];
 const LOOSE = (() => { let s = 11; const r = () => ((s = (s * 16807) % 2147483647) / 2147483647); return HEADS.map(() => [0.14 + r() * 0.72, 0.16 + r() * 0.6, (r() - 0.5) * 0.08]); })();
-const TYPE = (k) => 0.6 + k * 0.42; // one heading every 0.42s
+const [first, second, third] = hits("written", "written-keys");
+// Three short bursts of dictation, each started by a piano attack.
+const TYPE = (k) => k < 3 ? first + k * 0.38 : k < 7 ? second + (k - 3) * 0.42 : third + (k - 7) * 0.38;
 export function written(t, tm, F) {
   const W = F.w, H = F.h, segs = [], texts = [];
   const y0 = STEP_Y(H), lineA = 1 - ramp(t, 0.4, 1.4);

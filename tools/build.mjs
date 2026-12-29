@@ -1,6 +1,7 @@
 // Copy exactly what the film loads into dist/ (what Cloudflare Pages serves). Raw photos, chat captures,
 // renders and working files stay out. Run: node tools/build.mjs
 import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from "node:fs";
+import { corpus } from "./corpus.mjs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 const root = new URL("..", import.meta.url).pathname, out = join(root, "dist");
@@ -9,9 +10,14 @@ const { IMAGES, LINES, CUES } = await import(join(root, "film.js"));
 const { SIZES } = await import(join(root, "assets.js"));
 const stale = Object.keys(IMAGES).filter((n) => !SIZES[n]);
 if (stale.length) { console.error("assets.js is stale, run node tools/manifest.mjs:", stale.join(", ")); process.exit(1); }
+const atlas = JSON.parse(readFileSync(join(root, "assets/type/film.json")));
+for (const [face, chars] of Object.entries(corpus())) {
+  const missing = [...chars].filter(c => !atlas[face]?.glyphs[c]);
+  if (missing.length) throw new Error("Run node tools/glyphs.mjs for missing " + face + " glyphs " + missing.join(""));
+}
 const STATIC = ["index.html", "main.js", "film.js", "audio.js", "gl.js", "ink.js", "assets.js", "music/hits.js", "favicon.svg", "favicon-32.png",
   "apple-touch-icon.png", "icon-512.png", "og.jpg", "site.webmanifest", "robots.txt", "sitemap.xml", "_headers",
-  "assets/photos/sanya-sea.jpg", // the photo inside 真实 in the title
+  "typography.js", "glyphs.js", "assets/type/film.json", "assets/type/film.png",
   ...readdirSync(join(root, "acts")).filter((f) => f.endsWith(".js")).map((f) => "acts/" + f)];
 const files = [...new Set([...STATIC, ...Object.values(IMAGES), ...Object.values(LINES), ...CUES.map((c) => c.src)])];
 rmSync(out, { recursive: true, force: true });

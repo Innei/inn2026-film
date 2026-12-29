@@ -3,13 +3,44 @@ const VS = `attribute vec2 q; uniform vec4 R; uniform float ROT; uniform vec2 RE
 void main(){ uv=q; vec2 p=(q-.5)*R.zw; float c=cos(ROT),s=sin(ROT);
  p=vec2(c*p.x-s*p.y,s*p.x+c*p.y)+R.xy+R.zw*.5; vec2 k=p/RES*2.-1.; gl_Position=vec4(k.x,-k.y,0,1);}`;
 const FS = `precision highp float; varying vec2 uv; uniform sampler2D T; uniform vec4 R,SW;
-uniform float A,SAT,EXP,P,TM,BORDER,KIND,SWA; uniform vec2 F;
+uniform float A,SAT,EXP,P,TM,BORDER,KIND,SWA; uniform vec2 F,RES;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
 void main(){
  float asp=R.z/R.w;
+ // Monochrome print over the film paper. F.x is the vertical shutter radius in UV.
+ if(KIND>4.5){
+  float coverage=0.;
+  for(int i=-3;i<=3;i++){
+   coverage+=1.-texture2D(T,uv+vec2(0.,float(i)*F.x/3.)).r;
+  }
+  float y=(R.y+uv.y*R.w)/RES.y;
+  float a=A*coverage/7.*smoothstep(.0,.12,min(y,1.-y));
+  gl_FragColor=vec4(vec3(.16,.135,.112)*a,a);
+  return;
+ }
+ // The sheet rolls to the left. The underside widens towards the lifted
+ // corner, with a rounded lip and a short cast shadow on the new page.
+ if(KIND>3.5){
+  float d=uv.x-P;
+  float rim=.018+.032*(1.-uv.y);
+  float span=.121+.073*uv.y;
+  float s=(rim-d)/span;
+  if(s<0. || s>1.){
+   float z=s<0.?-s:s-1.;
+   float shadow=(s<0.?.36:.21)*exp(-z*(s<0.?6.:13.));
+   gl_FragColor=vec4(.12,.08,.045,1.)*shadow;
+   return;
+  }
+  float roll=sqrt(max(0.,1.-(1.-s)*(1.-s)));
+  vec2 q=vec2(P+asin(1.-s)*span,uv.y);
+  float f=n(q*vec2(380.,160.))*.04+n(q*vec2(22.,10.))*.025;
+  float light=.61+.43*roll-.18*s*s+.09*exp(-25.*(s-.47)*(s-.47));
+  gl_FragColor=vec4(vec3(.942,.914,.867)*(light+f),1.);
+  return;
+ }
  if(KIND>2.5){ vec2 q=uv*vec2(asp,1.);
   float f=fbm(q*70.)*.45+fbm(q*6.)*.55;
   gl_FragColor=vec4(vec3(.936,.906,.855)*(.955+.07*f)*A,A); return; }
@@ -74,6 +105,13 @@ export class Plates {
     gl.uniform1f(u.SAT, o.sat ?? 1); gl.uniform1f(u.EXP, o.exp ?? 1); gl.uniform1f(u.P, o.p ?? -1);
     gl.uniform2fv(u.F, o.f || [0.5, 0.5]); gl.uniform1f(u.TM, o.tm || 0); gl.uniform1f(u.BORDER, o.border || 0);
     gl.uniform1f(u.KIND, o.kind || 0); gl.uniform1f(u.SWA, o.swa || 0); gl.uniform4fv(u.SW, o.sw || [0,0,0,0]);
+    if (o.clip) {
+      // Clip in frame coordinates, rounding shared edges once even at fractional device scales.
+      const [x, y, w, h] = o.clip, px = (v) => Math.round(v * this.dpr);
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(px(x), gl.drawingBufferHeight - px(y + h), px(x + w) - px(x), px(y + h) - px(y));
+    }
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    if (o.clip) gl.disable(gl.SCISSOR_TEST);
   }
 }
