@@ -1,6 +1,7 @@
 // Copy exactly what the film loads into dist/ (what Cloudflare Pages serves). Raw photos, chat captures,
 // renders and working files stay out. Run: node tools/build.mjs
-import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, statSync } from "node:fs";
+import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 const root = new URL("..", import.meta.url).pathname, out = join(root, "dist");
 const { IMAGES, LINES, CUES } = await import(join(root, "film.js"));
@@ -21,4 +22,21 @@ for (const f of files) {
   mkdirSync(dirname(join(out, f)), { recursive: true }); cpSync(src, join(out, f)); bytes += statSync(src).size;
   if (statSync(src).size > 25 * 1024 * 1024) { console.error("over the 25 MiB Pages limit:", f); process.exitCode = 1; }
 }
-console.log(`dist: ${files.length} files, ${(bytes / 1048576).toFixed(1)} MiB`);
+// Cloudflare tells browsers to keep every file for a year, so a file that changes under the same URL never reaches
+// returning visitors. Every URL the page loads gets ?v=<hash of that file>; the code's hash covers all code, so one
+// changed module renews the whole module graph (a module loaded under two URLs would run twice).
+const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 10);
+const code = files.filter((f) => f.endsWith(".js") || f === "index.html");
+const codeV = hash(code.map((f) => readFileSync(join(root, f))).join("\0"));
+const assetV = {};
+for (const f of files) if (/^(assets|lines)\//.test(f)) assetV[f] = hash(readFileSync(join(root, f)));
+let rewrites = 0;
+for (const f of code) {
+  const p = join(out, f);
+  let s = readFileSync(p, "utf8");
+  s = s.replace(/((?:from|import)\s*\(?\s*")(\.{1,2}\/[^"?]+\.js)(")/g, (_, a, u, b) => (rewrites++, a + u + "?v=" + codeV + b))
+    .replace(/(<script type="module" src=")([^"?]+\.js)(")/g, (_, a, u, b) => (rewrites++, a + u + "?v=" + codeV + b))
+    .replace(/(["'])((?:assets|lines)\/[^"'?]+)\1/g, (m, q, u) => (assetV[u] ? (rewrites++, q + u + "?v=" + assetV[u] + q) : m));
+  writeFileSync(p, s);
+}
+console.log(`dist: ${files.length} files, ${(bytes / 1048576).toFixed(1)} MiB, code v=${codeV}, ${rewrites} URLs versioned`);
