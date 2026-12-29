@@ -34,10 +34,10 @@ node tools/build.mjs        # 只把片子用到的文件复制到 dist/（Cloud
 node serve.mjs dist         # 检查构建产物
 ```
 
-空格暂停，←→ 跳 2 秒，0–9 跳章节，滚轮或底部细线回溯，F 全屏。
+空格暂停，←→ 跳 2 秒，0–9 跳章节，滚轮、上下滑动或拖动底部进度条定位，F 全屏。播放中定位会自动续播，暂停时定位保持暂停。缓冲时上方显示画面或配乐的加载状态，失败后可原地重试。播完后点击署名下方的「重播」回到片头。
 
 文件：`acts/timing.js` 和 `film.js` 分幕与时间（纯函数，可倒放）；`acts/*.js` 各幕；`gl.js` 照片、绘景、纸张、颗粒；`ink.js` 线稿；`typography.js` 排版与 `glyphs.js` 字形绘制；`main.js` 播放器。
-检查：`node tools/frames.mjs <url> <秒,...>` 出关键帧；`node tools/play.mjs` 实测整片播放、音画同步、帧时间；`node tools/clickcheck.mjs` 点击开始与自动播放。
+检查：`node tools/frames.mjs <url> <秒,...>` 出关键帧；`node tools/play.mjs` 实测整片播放、音画同步、帧时间；`node tools/clickcheck.mjs` 点击开始与自动播放。用 `node tools/transport.mjs http://127.0.0.1:41740/` 检查进度条、弱网恢复和重播，端口换成当前的本地服务端口。
 
 ## 片内文字
 

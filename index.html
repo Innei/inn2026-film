@@ -28,6 +28,8 @@
 <meta name="twitter:description" content="一部 7 分钟的年终短片，改编自 Innei 的《2026 · 在真实与虚构之间》。照片是现实，手绘是记忆，线稿是虚构：被裁员的第三年、被 AI 偷走的闲暇、自己做的那些产品、日本的雨、梦里又见的故人，和在三亚写下的明日未明。配乐《来路》。">
 <meta name="twitter:image" content="https://2026.innei.in/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"在真实与虚构之间 · 2026","alternativeHeadline":"Innei 的 2026 年终短片","description":"一部 7 分钟的年终短片，改编自 Innei 的《2026 · 在真实与虚构之间》。照片是现实，手绘是记忆，线稿是虚构：被裁员的第三年、被 AI 偷走的闲暇、自己做的那些产品、日本的雨、梦里又见的故人，和在三亚写下的明日未明。配乐《来路》。","inLanguage":"zh-CN","dateCreated":"2026-12-29","author":{"@type":"Person","name":"Innei","url":"https://innei.in"},"isBasedOn":{"@type":"BlogPosting","name":"2026 · 在真实与虚构之间","url":"https://innei.in/notes/2026/12/27/2026-between-reality-and-fiction","author":{"@type":"Person","name":"Innei"}},"image":"https://2026.innei.in/og.jpg","url":"https://2026.innei.in/","timeRequired":"PT7M20S","genre":["年终总结","短片"]}</script>
+<link rel="preload" href="assets/type/film.png" as="image">
+<link rel="preload" href="assets/type/film.json" as="fetch" crossorigin>
 <title>在真实与虚构之间 · 2026</title>
 <style>
   #about,.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -39,7 +41,26 @@
   #type{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
   #hint{position:absolute;left:0;right:0;transform:translateY(-50%);height:32px;cursor:pointer}
   body.started #hint{display:none}
-  #prog{position:fixed;left:0;right:0;bottom:0;height:16px;cursor:pointer}
+  #boot{position:fixed;inset:0;background:#000;display:grid;place-items:center;z-index:2}
+  body.ready #boot,#boot:not(.error) button,#boot.error .spin{display:none}
+  button{background:transparent;color:#efe6d6;cursor:pointer;border:1px solid #efe6d652;border-radius:24px;padding:0 20px;height:44px}
+  button:focus-visible{outline:2px solid #efe6d6;outline-offset:2px}
+  .spin{display:block;width:16px;height:16px;border:1.5px solid #efe6d645;border-top-color:#efe6d6;border-radius:50%;animation:turn .85s linear infinite}
+  @keyframes turn{to{transform:rotate(360deg)}}
+  #notice,#replay{position:fixed;left:50%;transform:translate(-50%,-50%);padding:0}
+  #notice{width:192px;height:36px}
+  #notice:disabled{pointer-events:none;border-color:transparent}
+  #notice .spin{margin-left:31px;width:11px;height:11px}
+  #notice:enabled .spin{display:none}
+  #replay{width:112px;height:42px;z-index:1}
+  @media (max-height:540px){
+    #replay,#notice{border:0}
+    #replay{height:36px}
+  }
+  #replay svg{display:block;margin-left:24px;width:17px;height:17px}
+  #replay:hover,#notice:enabled:hover{border-color:#efe6d6}
+  #prog{touch-action:none;position:fixed;left:0;right:0;bottom:0;height:16px;cursor:pointer}
+  @media (pointer:coarse){#prog{height:28px}}
   #prog i{position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(239,230,214,.16)}
   #prog b{position:absolute;left:0;bottom:0;height:1px;background:rgba(239,230,214,.7)}
   #prog:hover i,#prog:hover b{height:3px}
@@ -67,7 +88,20 @@
   <div id="cap"></div><div id="transcript"></div><div id="sub"></div><div id="time"></div>
 </div>
 <div id="hint" role="button" aria-label="点击开始　·　建议戴耳机"></div>
+<div id="boot" role="status"><span class="spin" aria-label="正在加载影片"></span><button onclick="location.reload()">加载失败，重新加载</button></div>
+<button id="notice" hidden disabled><span class="spin"></span></button>
+<div class="sr" id="status" role="status"></div>
+<button id="replay" aria-label="重播" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#efe6d6" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1.5 7M4 4v6h6"/></svg>
+</button>
 <div id="prog"><i></i><b></b></div>
-<script type="module" src="main.js"></script>
+<script>
+  // The player itself (including its WebGL font) may fail to download.
+  function loadFailed() { if (!document.body.classList.contains("ready")) document.getElementById("boot").classList.add("error"); }
+  setTimeout(loadFailed, 25000);
+  addEventListener("unhandledrejection", loadFailed);
+  addEventListener("error", loadFailed);
+</script>
+<script type="module" src="main.js" onerror="loadFailed()"></script>
 </body>
 </html>

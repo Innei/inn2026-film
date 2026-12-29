@@ -3,7 +3,11 @@ const N = 24;
 const clamp = (x) => Math.max(0, Math.min(1, x));
 export class Ink {
   constructor(canvas) { this.c = canvas; this.g = canvas.getContext("2d"); this.d = {}; this.cache = {}; }
-  async load(name, url) { this.d[name] = await (await fetch(url)).json(); }
+  async load(name, url, signal) {
+    const response = await fetch(url, { signal });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    this.d[name] = await response.json();
+  }
   release(name) { delete this.d[name]; for (const k of Object.keys(this.cache)) if (k.startsWith(name + "|")) delete this.cache[k]; }
   buckets(name, f) {
     const id = name + "|" + f.join();

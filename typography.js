@@ -2,6 +2,9 @@
 import { ASK, REPLY, LETTER } from "./acts/dream.js";
 export { CHAPTERS } from "./acts/card.js";
 
+export const PLAYER = { image: "画面缓冲中", audio: "配乐缓冲中", imageRetry: "画面加载失败 · 重试", audioRetry: "配乐加载失败 · 重试", replay: "重播" };
+export const noticeY = F => -Math.min(F.top / 2, 64);
+export const replayY = F => F.h + Math.min(F.top / 2, 76);
 export const TITLE = "在真实与虚构之间", HINT = "点击开始　·　建议戴耳机", PLACEHOLDER = "有问题，尽管问";
 export const faceOf = o => o.draw != null ? "pencil" : o.weight >= 600 && o.font === "serif" ? "bold" : o.font || "ui";
 
@@ -115,6 +118,9 @@ export function drawType(g, ink, s, F, tm, controls) {
       g.line(line, W / 2, cy, style);
     });
   }
+  if (controls.notice) g.line(controls.notice, W / 2 + (controls.retry ? 0 : 10), noticeY(F),
+    { size: 13, gap: 2, align: "center", alpha: 0.94 });
+  if (controls.replay) g.line(PLAYER.replay, W / 2 + 12, replayY(F), { size: 14, gap: 3, align: "center" });
   if (controls.time && (!s.sub || bar > 60)) {
     const y = H + bar - 16, x = W + F.left - 14;
     g.line(controls.time, x, y, { face: "mono", align: "right", size: 11, gap: 0.85, alpha: 0.55 });

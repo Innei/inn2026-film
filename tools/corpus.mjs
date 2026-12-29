@@ -2,7 +2,7 @@
 import { compose, DURATION } from "../film.js";
 import { SIZES } from "../assets.js";
 import { ASK, REPLY, LETTER } from "../acts/dream.js";
-import { CHAPTERS, HINT, PLACEHOLDER, TITLE, faceOf } from "../typography.js";
+import { CHAPTERS, PLAYER, HINT, PLACEHOLDER, TITLE, faceOf } from "../typography.js";
 
 export function corpus() {
   const sets = {};
@@ -12,7 +12,7 @@ export function corpus() {
   }
   add("title", TITLE);
   add("outline", "真实虚构");
-  add("ui", HINT + PLACEHOLDER + ASK + REPLY.map(r => r[1]).join("") + CHAPTERS.map(c => c[1]).join("") + "2026");
+  add("ui", Object.values(PLAYER).join("") + HINT + PLACEHOLDER + ASK + REPLY.map(r => r[1]).join("") + CHAPTERS.map(c => c[1]).join("") + "2026");
   add("mono", "0123456789: /'");
   add("serif", LETTER.map(l => l[1]).join(""));
   for (const w of [1440, 390]) {

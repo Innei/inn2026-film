@@ -12,16 +12,36 @@ export class Cues {
     if (c.fadeOut) v = Math.min(v, (c.dur - lt) / c.fadeOut);
     return clamp(v);
   }
+  start(a, at) {
+    this.ok = true;
+    try { a.currentTime = at; } catch {}
+    a.play().catch(error => {
+      // Scrubbing and buffering can interrupt a pending play() normally.
+      if (error.name !== "AbortError") this.ok = false;
+    });
+  }
+  retry(t) {
+    this.stop();
+    for (const a of this.els) a.load();
+    this.prime(t);
+  }
   // returns the drift of the first playing cue (audio minus film), or null
   sync(t, playing, now) {
     let drift = null;
+    this.waiting = false;
     if (this.probing) return null; // unlock() is testing the real element: leave it alone
     this.cues.forEach((c, i) => {
       const a = this.els[i], lt = t - c.at, inside = lt >= 0 && lt < c.dur;
       if (!playing || !inside) { if (!a.paused) a.pause(); return; }
       const want = c.from + lt;
       a.volume = this.volume(c, lt);
-      if (a.paused) { a.currentTime = want; a.play().then(() => (this.ok = true), () => (this.ok = false)); c.fix = now; return; }
+      if (a.ended && c.dur - lt < 0.15) return;
+      if (a.error) this.ok = false;
+      if (!this.ok) { this.waiting = true; return; }
+      if (a.paused) { this.start(a, want); c.fix = now; }
+      // Keep a pending range request alive. Repeatedly seeking to a moving
+      // video clock while the network is behind can starve the decoder.
+      if (a.seeking || a.readyState < 3) { this.waiting = true; return; }
       const d = a.currentTime - want;
       if (Math.abs(d) > 0.3 && now - (c.fix || 0) > 1000) { a.currentTime = want; c.fix = now; }
       else if (drift == null && a.readyState > 2) drift = d;
@@ -34,7 +54,7 @@ export class Cues {
     this.cues.forEach((c, i) => {
       const a = this.els[i], lt = t - c.at;
       if (!a.paused) return;
-      if (lt >= 0 && lt < c.dur) { try { a.currentTime = c.from + lt; } catch {} a.play().then(() => (this.ok = true), () => (this.ok = false)); return; }
+      if (lt >= 0 && lt < c.dur) { this.start(a, c.from + lt); return; }
       // not its turn yet: play it silently for a moment so the element counts as started by the user
       a.muted = true; a.play().then(() => { a.pause(); a.muted = false; this.ok = true; }, () => { a.muted = false; });
     });
