@@ -66,7 +66,9 @@ function pump() {
     const request = new AbortController();
     loading.set(n, request);
     let expired = false;
-    const timer = setTimeout(() => { expired = true; request.abort(); }, 15000);
+    // Slow connections can need more than 15 s for a full tracing. Offer
+    // manual retry first, before discarding an in-flight download.
+    const timer = setTimeout(() => { expired = true; request.abort(); }, 45000);
     fetchAsset(n, request.signal).catch(error => {
       if (request.signal.aborted && !expired) return;
       const count = (failure?.count || 0) + 1;
@@ -166,7 +168,9 @@ function feedback(reason, now, failed) {
   if (reason !== waitingFor) { waitingFor = reason; stallSince = now; }
   stalled = !!reason;
   const retry = stalled && (failed || now - stallSince > 12000);
-  const label = stalled && (retry || now - stallSince > 250) ? PLAYER[reason + (retry ? "Retry" : "")] : "";
+  let label = "";
+  if (stalled && failed) label = PLAYER[reason + "Retry"];
+  else if (stalled && now - stallSince > 250) label = PLAYER[reason] + (retry ? " · 重试" : "");
   if (status.textContent !== label) {
     update(status, label);
     notice.hidden = !label;
@@ -247,7 +251,10 @@ function beginScrub() {
 function finishScrub() {
   if (!scrubbing) return;
   scrubbing = false;
-  if (resumeAfterScrub && t < DURATION) play();
+  if (resumeAfterScrub && t < DURATION) {
+    cues.prepare(t);
+    play();
+  }
 }
 function jump(at) {
   beginScrub();

@@ -12,9 +12,22 @@ export class Cues {
     if (c.fadeOut) v = Math.min(v, (c.dur - lt) / c.fadeOut);
     return clamp(v);
   }
+  // Start fetching the new audio range alongside the pictures, once per
+  // completed gesture. Leave audio paused until the picture is ready.
+  prepare(t) {
+    this.cues.forEach((c, i) => {
+      const offset = t - c.at;
+      if (offset >= 0 && offset < c.dur) this.position(this.els[i], c.from + offset);
+    });
+  }
+  position(a, at) {
+    if (Math.abs(a.currentTime - at) > 0.01) {
+      try { a.currentTime = at; } catch {}
+    }
+  }
   start(a, at) {
     this.ok = true;
-    try { a.currentTime = at; } catch {}
+    this.position(a, at);
     a.play().catch(error => {
       // Scrubbing and buffering can interrupt a pending play() normally.
       if (error.name !== "AbortError") this.ok = false;
