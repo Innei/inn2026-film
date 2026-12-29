@@ -28,21 +28,30 @@ for (const f of files) {
   mkdirSync(dirname(join(out, f)), { recursive: true }); cpSync(src, join(out, f)); bytes += statSync(src).size;
   if (statSync(src).size > 25 * 1024 * 1024) { console.error("over the 25 MiB Pages limit:", f); process.exitCode = 1; }
 }
-// Cloudflare tells browsers to keep every file for a year, so a file that changes under the same URL never reaches
-// returning visitors. Every URL the page loads gets ?v=<hash of that file>; the code's hash covers all code, so one
-// changed module renews the whole module graph (a module loaded under two URLs would run twice).
-const hash = (s) => createHash("sha1").update(s).digest("hex").slice(0, 10);
-const code = files.filter((f) => f.endsWith(".js") || f === "index.html");
-const codeV = hash(code.map((f) => readFileSync(join(root, f))).join("\0"));
+// A CDN hit on main.js?v=new returned the old module graph. Put code and
+// its matching glyph atlas under a content-addressed directory instead.
+// Relative imports stay in that directory without rewriting JS specifiers.
+const hash = s => createHash("sha1").update(s).digest("hex").slice(0, 10);
+const code = files.filter(f => f.endsWith(".js") || f === "index.html");
 const assetV = {};
 for (const f of files) if (/^(assets|lines)\//.test(f)) assetV[f] = hash(readFileSync(join(root, f)));
-let rewrites = 0;
+const version = hash([...code.map(f => readFileSync(join(root, f))), JSON.stringify(assetV)].join("\0"));
+const dir = "player/" + version;
 for (const f of code) {
   const p = join(out, f);
-  let s = readFileSync(p, "utf8");
-  s = s.replace(/((?:from|import)\s*\(?\s*")(\.{1,2}\/[^"?]+\.js)(")/g, (_, a, u, b) => (rewrites++, a + u + "?v=" + codeV + b))
-    .replace(/(<script type="module" src=")([^"?]+\.js)(")/g, (_, a, u, b) => (rewrites++, a + u + "?v=" + codeV + b))
-    .replace(/(["'])((?:assets|lines)\/[^"'?]+)\1/g, (m, q, u) => (assetV[u] ? (rewrites++, q + u + "?v=" + assetV[u] + q) : m));
-  writeFileSync(p, s);
+  const text = readFileSync(p, "utf8")
+    .replace('src="main.js"', 'src="' + dir + '/main.js"')
+    .replace(/(["'])((?:assets|lines)\/[^"'?]+)\1/g, (m, q, u) => {
+      if (u.startsWith("assets/type/")) return q + dir + "/" + u + q;
+      return assetV[u] ? q + u + "?v=" + assetV[u] + q : m;
+    });
+  writeFileSync(p, text);
 }
-console.log(`dist: ${files.length} files, ${(bytes / 1048576).toFixed(1)} MiB, code v=${codeV}, ${rewrites} URLs versioned`);
+// Retain the old paths for tabs opened during the rollout.
+for (const f of files.filter(f => f.endsWith(".js") || f.startsWith("assets/type/"))) {
+  const dest = join(out, dir, f);
+  mkdirSync(dirname(dest), { recursive: true });
+  cpSync(join(out, f), dest);
+  bytes += statSync(dest).size;
+}
+console.log(`dist: ${(bytes / 1048576).toFixed(1)} MiB, ${dir}`);
