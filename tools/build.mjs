@@ -1,5 +1,6 @@
 // Copy exactly what the film loads into dist/ (what Cloudflare Pages serves). Raw photos, chat captures,
 // renders and working files stay out. Run: node tools/build.mjs
+import { buildSync } from "esbuild";
 import { cpSync, mkdirSync, rmSync, readdirSync, existsSync, statSync, readFileSync, writeFileSync } from "node:fs";
 import { corpus } from "./corpus.mjs";
 import { createHash } from "node:crypto";
@@ -54,4 +55,18 @@ for (const f of files.filter(f => f.endsWith(".js") || f.startsWith("assets/type
   cpSync(join(out, f), dest);
   bytes += statSync(dest).size;
 }
+// Deploy the player in the same response as the page. During a rolling
+// release an edge still on the previous build may serve HTML for a new JS
+// path. Inline the module graph so startup never depends on those requests.
+const entry = join(out, "index.html");
+const bundle = buildSync({
+  entryPoints: [join(out, "main.js")], bundle: true, write: false,
+  format: "esm", target: "es2022", charset: "utf8", minify: true,
+}).outputFiles[0].text;
+const html = readFileSync(entry, "utf8");
+const script = '<script type="module" src="' + dir + '/main.js" onerror="loadFailed()"></script>';
+if (!html.includes(script)) throw new Error("Missing film entry point");
+const inline = '<script type="module" data-player="' + version + '">' + bundle + '</script>';
+writeFileSync(entry, html.replace(script, () => inline));
+bytes += Buffer.byteLength(inline) - Buffer.byteLength(script);
 console.log(`dist: ${(bytes / 1048576).toFixed(1)} MiB, ${dir}`);

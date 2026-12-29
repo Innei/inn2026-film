@@ -29,6 +29,7 @@ Innei 的 2026 年终短片，改编自博客文章[《2026 · 在真实与虚�
 ## 运行
 
 ```
+npm ci                      # 安装构建播放器使用的 esbuild
 node serve.mjs              # 开发：http://127.0.0.1:41730/
 node tools/build.mjs        # 只把片子用到的文件复制到 dist/（Cloudflare Pages 的输出目录）
 node serve.mjs dist         # 检查构建产物

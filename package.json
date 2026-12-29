@@ -5,5 +5,8 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "dev": "node serve.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }
