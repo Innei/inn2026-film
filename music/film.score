@@ -158,10 +158,7 @@ piece film  来路 · 在真实与虚构之间
     D        D3 | D4 F#4 A4
     D5       D3 | A3 D4
     D        D3 | D4 F#4 A4
-    D5       D3 | A3 D4
-    Bm       B2 | D4 F#4 B4
     Bm/F#    F#2 | B3 D4 F#4
-    Asus4    A2 | A3 D4 E4
     Asus4    A2 | A3 D4 E4
 
   chords opc  2 bars each
@@ -318,8 +315,8 @@ piece film  来路 · 在真实与虚构之间
     7.2   G5    e   mp
     7.3&  E6    e   mp
 
-  part idle-desk  piano  once  mp  — the horizon lands as the desk edge; after the windows are pulled back, one low A
-    1.1   D3          e     mp
+  part idle-desk  piano  once  mp  — the desk comes into view; after the windows are pulled back, one low A
+    1.1   D3          h     ppp
     8.4   A1 A2       q     p
 
   part red-line  violins  once  mp  — the frontier models: one chord tone higher every bar
@@ -553,12 +550,12 @@ piece film  来路 · 在真实与虚构之间
     3.1   D3 A3   w
     4.1   D3 B3   w
     5.1   A3 D4   w
-    6.1   D4      h   ppp
+    6.1   D4      w   ppp
     7.1   A3      w   ppp
-    8.1   D4      h   ppp
-    10.1  F#3 D4  w
-    11.1  A2 E4   w   late 125ms
-    12.1  D4      h   ppp  late 125ms
+    7.3   D4      w   ppp
+    8.1   F#3 B3  w   pppp  roll 80ms
+    9.1   A2 E4   w   pppp  roll 80ms
+    9.3   D4      h   ppp
 
   part winter-light  harp  once  pp
     1.4   A4   e
@@ -572,11 +569,6 @@ piece film  来路 · 在真实与虚构之间
     4.2   G4   q  ppp
     4.3&  B4   e  ppp
     5.2   F#4  q  ppp
-
-  part winter-marks  harp  once  p
-    7.1   F#4  h  late 100ms
-    9.1   E3   s  late 100ms
-    9.1&  B3   h  late 325ms
 
   part opc-hold  piano  once  pp
     1.1   *
@@ -702,8 +694,8 @@ piece film  来路 · 在真实与虚构之间
       sea-drone 85%, fermata 1.1, sea-wash 68%, sea-glint 52%, flow ppp 90% bars 2-2, pedal
     Title  motif  loudness -22  — only the first bar of the tune; the first attack brings the title in
       motif, sparse p 85%-60%, cello-pad p>pp, pedal, breath
-    Winter  winter  loudness -24.5  — 寒冬未尽
-      winter-thread, winter-light 100%-45%, winter-marks, fermata 6.3, fermata 9.4&, rit. from 12.4& to q = 45
+    Winter  winter  loudness -26  — 寒冬未尽
+      winter-thread, winter-light 100%-45%, fermata 6.3, fermata 8.4&, rit. from 9.4& to q = 45
     Idle  theme  loudness -22.5  — desk, room, 24 agent attacks
       a tempo, idle-desk 82%, tick pp 75% bars 2-6, agents-keys, agents-pizz 65%-105%
     Sleep  sleep  loudness -22.5  — 大睡理论: red line climbs, blue line stays

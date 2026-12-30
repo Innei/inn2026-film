@@ -59,7 +59,14 @@ changes(["departure-harp", "pencil-keys", "page-keys"].map(k => HITS[k][0]),
 // The two adjacent close-ups use the same painting. Check which half is in focus.
 changes(HITS["winter-thread"].slice(2, 8), s => s.plates.filter(p => p.name).map(p =>
   [p.name, (720 - p.rect[0]) / p.rect[2] > 0.5]));
-changes(HITS["winter-marks"], s => [s.texts.filter(x => x.draw > 0).length, s.segs.length]);
+// Stay in the same room as the chapter changes, without a jump in framing.
+const [lift, home] = HITS["winter-thread"].slice(-3);
+changes([lift, home], s => s.plates.at(-1).name);
+const before = scene(AT.idle - 1/60).plates.at(-1), after = scene(AT.idle + 1/60).plates.at(-1);
+assert.equal(before.name, after.name);
+assert(before.rect[2] > after.rect[2] && before.rect.every((v, i) => Math.abs(v - after.rect[i]) < 20),
+  "Camera jumps on the way out from the keyboard");
+checked++;
 changes([...HITS["agents-keys"], ...HITS["agents-pizz"]], s => s.wins.at(-1)?.title);
 changes(HITS["deal-pizz"], s => s.plates.filter(p => p.name && p.a > 0).map(p => p.name));
 changes(HITS["date-ticks"], s => s.stamp?.text);

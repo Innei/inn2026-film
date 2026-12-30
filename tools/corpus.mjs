@@ -11,6 +11,7 @@ export function corpus() {
     for (const c of s) set.add(c);
   }
   add("title", TITLE);
+  add("chapter", "新年快乐");
   add("outline", "真实虚构");
   add("ui", Object.values(PLAYER).join("") + HINT + PLACEHOLDER + ASK + REPLY.map(r => r[1]).join("") + CHAPTERS.map(c => c[1]).join("") + "2026");
   add("mono", "0123456789: /'");

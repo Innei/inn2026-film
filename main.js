@@ -1,3 +1,4 @@
+import { NewYear, newYearAt } from "./acts/new-year.js";
 import { Plates } from "./gl.js";
 import { Ink } from "./ink.js";
 import { compose, DURATION, CUES, IMAGES, LINES } from "./film.js";
@@ -5,6 +6,7 @@ import { Glyphs } from "./glyphs.js";
 import { CHAPTERS, PLAYER, drawType, subtitleY, noticeY, replayY } from "./typography.js";
 import { LETTER } from "./acts/dream.js";
 import { Cues } from "./audio.js";
+import { FireworkSound } from "./acts/firework-sound.js";
 import { SIZES, USAGE } from "./assets.js";
 const $ = (s) => document.querySelector(s);
 const frame = $("#frame"), glc = $("#gl"), inkc = $("#ink"), cues = new Cues(CUES);
@@ -83,10 +85,13 @@ function want(a, b) {
   for (const n of Object.keys(USAGE)) { const iv = USAGE[n].find(([x, y]) => y >= a && x <= b); if (iv) out.push([Math.max(iv[0], a), n]); }
   return out.sort((x, y) => x[0] - y[0]).map(([, n]) => n);
 }
+const fireworks = new FireworkSound();
+let bonus = null;
 function stream(t0) {
   for (const n of Object.keys(held)) if (!usedIn(n, t0 - KEEP_BEHIND, t0 + KEEP_AHEAD)) release(n);
   // A large jump must not queue behind downloads for the abandoned scene.
-  const wanted = want(t0 - 0.25, t0 + AHEAD);
+  const wanted = want(t0 - 0.25, t0 + AHEAD)
+    .filter(n => n !== "bay" || bonus || newYearAt(new Date()));
   for (const [n, request] of loading) if (!wanted.includes(n)) request.abort();
   pending.length = 0;
   for (const n of wanted) if (!held[n] && !loading.has(n)) pending.push(n);
@@ -135,6 +140,7 @@ for (const marker of progress.querySelectorAll("s")) {
 function update(el, value) { if (el.textContent !== value) el.textContent = value; }
 function draw(tm) {
   const s = compose(t, tm, F, size);
+  bonus?.overlay(s, F);
   plates.begin(F.w, F.h, F.dpr, s.bg);
   for (const p of s.plates) if (!p.name || tex[p.name]) plates.draw({ ...p, tex: tex[p.name], tm });
   plates.draw({ kind: 2, rect: [0, 0, F.w, F.h], a: s.grain, sat: 0.55, tm });
@@ -146,6 +152,7 @@ function draw(tm) {
   for (const k of s.sparks) ink.spark(k[0], k[1], k[2], k[3]);
   for (const w of s.wins) ink.win(w.x, w.y, w.w, w.h, { ...w, tm });
   for (const p of s.polys) ink.poly(p.pts, p);
+  bonus?.draw(ink, F);
   const name = CHAPTERS.findLast(([at]) => t >= at)?.[1] || "";
   const clock = fmt(t) + " / " + fmt(DURATION);
   const chat = drawType(glyphs, ink, s, F, tm, { name, hover,
@@ -182,7 +189,7 @@ function feedback(reason, now, failed) {
     notice.setAttribute("aria-label", label);
     if (retry) document.body.classList.remove("idle");
   }
-  const ended = t >= DURATION && !scrubbing;
+  const ended = t >= DURATION && (!bonus || bonus.done) && !scrubbing;
   if (replay.hidden === ended) replay.hidden = !ended;
 }
 notice.addEventListener("click", e => {
@@ -207,37 +214,62 @@ function loop(now) {
 function frameStep(now) {
   const dt = Math.min(0.1, (now - last) / 1000); last = now;
   if (now - lastStream > 250) { stream(t); lastStream = now; }
-  const missing = want(t - 0.25, t + (playing ? 0.5 : 0)).filter(n => !held[n]);
+  // The optional painting must never block credits or replay on a slow connection.
+  const missing = want(t - 0.25, t + (playing ? 0.5 : 0)).filter(n => n !== "bay" && !held[n]);
   const blocked = missing.length > 0 || plates.gl.isContextLost() || glyphs.gl.isContextLost();
   // The audio keeps loading during an audio wait, but stops on a visual wait.
   const drift = cues.sync(t, playing && !blocked, now);
   const reason = blocked ? "image" : cues.waiting ? "audio" : "";
   feedback(reason, now, blocked ? missing.some(n => failures.get(n)?.count >= MAX_ATTEMPTS) : !cues.ok);
-  if (playing && !stalled) {
+  if (bonus && !stalled && (playing || bonus.done)) {
+    bonus.advance(dt);
+    if (playing && bonus.done) { pause(); replay.hidden = false; }
+  } else if (playing && !stalled) {
     t += dt;
     if (drift != null && Math.abs(drift) < 0.3) t += drift * 0.1;
-    if (t >= DURATION) { t = DURATION; pause(); replay.hidden = false; }
+    if (t >= DURATION) {
+      t = DURATION;
+      if (newYearAt(new Date())) bonus = new NewYear();
+      else { pause(); replay.hidden = false; }
+    }
   }
+  if (bonus || fireworks.playing.size) fireworks.sync(actx, !stalled && (playing || bonus?.done) ? bonus : null);
   draw(now / 1000);
 }
 function play() {
-  if (t >= DURATION) { t = 0; stream(t); }
+  if (t >= DURATION && (!bonus || bonus.done)) { bonus = null; t = 0; stream(t); }
   replay.hidden = true;
   playing = true; started = true; document.body.classList.add("started"); document.body.classList.remove("paused");
 }
 function pause() { playing = false; cues.stop(); document.body.classList.add("paused"); }
 function seek(v) {
   if (playing) pause();
+  bonus = null;
   t = clamp(v, 0, DURATION);
   stream(t);
 }
+function unlockEffects() {
+  try {
+    actx ??= new AudioContext();
+    if (actx.state === "suspended") actx.resume().catch(() => {});
+  } catch {}
+}
 function startFromGesture() {
+  if (newYearAt(new Date())) unlockEffects();
   play();
-  cues.prime(t);
+  if (!bonus) cues.prime(t);
 }
 replay.addEventListener("click", e => { e.stopPropagation(); startFromGesture(); });
 
-frame.addEventListener("click", (e) => { if (!started) return; e.stopPropagation(); if (playing) pause(); else startFromGesture(); });
+frame.addEventListener("click", e => {
+  if (!started) return;
+  e.stopPropagation();
+  if (bonus?.done) {
+    unlockEffects();
+    bonus.launch((e.clientX - F.left) / F.w, (e.clientY - F.top) / F.h);
+  } else if (playing) pause();
+  else startFromGesture();
+});
 $("#hint").addEventListener("click", (e) => { e.stopPropagation(); startFromGesture(); });
 // before the film has started, a click anywhere outside the controls starts it
 addEventListener("click", (e) => { if (!started && !e.target.closest("#prog,button")) startFromGesture(); });

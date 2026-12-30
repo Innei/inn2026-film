@@ -8,6 +8,8 @@ for (const engine of [chromium, webkit]) {
   const browser = await engine.launch(mobile ? {} : { channel: "chrome" });
   try {
     const p = await browser.newPage({ viewport: { width: 1100, height: 700 }, hasTouch: mobile, isMobile: mobile });
+    // Ordinary ending. The date-gated coda has separate playback checks.
+    await p.clock.setFixedTime(new Date("2027-02-01T12:00:00Z"));
     p.setDefaultTimeout(10000);
     const errors = [];
     p.on("pageerror", e => errors.push(e.message));

@@ -26,7 +26,7 @@ export function warp(points) {
 // [act, music entrance, animation length, additional (music time, animation time) anchors]
 const seq = [
   ["prologue", 0, 26, [MARK.Title, 14]],
-  ["winter", MARK.Winter, 38],
+  ["winter", MARK.Winter, MARK.Idle - MARK.Winter],
   ["idle", MARK.Idle, 48, [MARK.Sleep, 24], [MARK.Dawn, 42]],
   ["maker", MARK.Cards, 36, [MARK.Market, 15], [MARK.Opc, 30]],
   ["departure", MARK.Departure, 1],

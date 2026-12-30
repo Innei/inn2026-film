@@ -2,20 +2,19 @@
 // across the street the lights go out one by one as other people finish work, eat, sleep; only his lamp stays on.
 // The agent windows stay inside his monitor and multiply on the score's agent notes. The orange time code in the
 // corner is the camera date stamp's sibling. 大睡理论 lands on the desk as a print, and the night goes on.
-import { hits } from "./timing.js";
-import { horizonAt } from "./prologue.js";
+import { hits, MARK, HITS, TIMING } from "./timing.js";
+import { frameShot } from "./shots.js";
 import { LIGHTS } from "./lights.js";
 import { clock } from "./clock.js";
 export const IDLE = {
   images: { room: "assets/room-night.jpg", roomDusk: "assets/room-dusk.jpg", room3am: "assets/room-3am.jpg", roomDawn: "assets/room-dawn.jpg", sleep: "assets/photos/sleep.jpg" },
-  lines: { room: "lines/room.json", roomDawn: "lines/room-dawn.json" },
+  lines: { roomDawn: "lines/room-dawn.json" },
 };
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const ramp = (t, a, b) => clamp((t - a) / (b - a));
 const io = (x) => x * x * (3 - 2 * x);
 const out3 = (x) => 1 - Math.pow(1 - x, 3);
 const lerp = (a, b, k) => a + (b - a) * k;
-export const DESK = 0.673, SCREEN = [0.875, 0.31];
 const SUBS = [
   [1.6, 6.8, "那原来要工作八个小时的那个人，有因此早点下班吗？"],
   [7.4, 11.6, "我想了一下，就我自己而言，好像也没有。"],
@@ -34,29 +33,32 @@ const sleepAt = hits("idle", "red-line")[2], backAt = hits("idle", "dawn-wash")[
 const TITLES = ["Lody iOS · E2E 验证", "喵旅 · App Store 提审", "Yohaku · 富文本编辑器", "観測 · 行情", "流儀 · 画板"];
 // window slots on the monitor, in room-image coordinates
 const SLOTS = [[0.792, 0.12], [0.81, 0.17], [0.83, 0.22], [0.8, 0.27], [0.825, 0.31]];
+// From the hand still at the keyboard to the lights across the street.
+// The cut between acts falls halfway through this pullback.
+const pullback = MARK.Idle - HITS["winter-thread"].at(-2);
+const settle = TIMING.find(a => a.id === "idle").local(MARK.Idle + pullback);
+export function duskShot(F, size, phase) {
+  const name = size.roomDusk ? "roomDusk" : "room";
+  const k = 1 - io(clamp(phase / 2));
+  const rect = frameShot(size[name], [0, 0, F.w, F.h], 1.02 + 1.1 * k, 0.5 - 0.19 * k, 0.5 + 0.09 * k);
+  return { name, rect, a: 1 };
+}
 export function idle(t, tm, F, size) {
   const W = F.w, H = F.h;
-  const cover = (name, s, u, v) => {
-    const [iw, ih] = size[name] || size.room, sc = Math.max(W / iw, H / ih) * s, w = iw * sc, h = ih * sc;
-    return [Math.min(0, Math.max(W - w, W / 2 - u * w)), Math.min(0, Math.max(H - h, H / 2 - v * h)), w, h];
-  };
-  const plates = [{ kind: 3, rect: [0, 0, W, H], a: 1 }], inks = [], segs = [], texts = [], wins = [], rects = [];
+  const cover = (name, s, u, v) => frameShot(size[name] || size.room, [0, 0, W, H], s, u, v);
+  const plates = [], texts = [], wins = [], rects = [];
+  const dusk = duskShot(F, size, 1 + t / settle);
   // Cut between the monitor, the hand and the windows across the street. All the overlays
   // use the same image-space transform, including the individual lights switching off.
   const room = t >= ON[8] && t < ON[19] ? cover("room", 2.08 + 0.12 * ramp(t, ON[8], ON[19]), 0.84, 0.265)
     : t >= ON[19] && t < 21 ? cover("room", 2.0, 0.25, 0.58)
     : t >= 21 && t < 27 ? cover("room", 1.75, 0.46, 0.29)
     : t >= 36.4 && t < backAt ? cover("room", 1.8, 0.69, 0.65)
-    : cover("room", 1.02, 0.5, 0.5);
+    : dusk.rect;
   const at = (p) => [room[0] + p[0] * room[2], room[1] + p[1] * room[3]];
   const has = (n) => !!size[n];
 
-  // 0–8: the horizon lands on the desk edge; the room is drawn, then lit from the screen — at dusk
-  const deskY = room[1] + DESK * room[3];
-  if (t < 4) { const k = io(ramp(t, 0, 2.6)); segs.push({ a: [0, lerp(horizonAt(26, F, size), deskY, k)], b: [W, lerp(horizonAt(26, F, size), deskY, k)], lw: 1.3, alpha: 1 - ramp(t, 3, 4) }); }
-  inks.push({ name: "room", rect: room, p: ramp(t, 0.6, 3.6), f: [0.5, DESK], alpha: 1 - 0.95 * ramp(t, 6, 8.5), lw: 1.05 });
-  const dusk = has("roomDusk") ? "roomDusk" : "room", P = ramp(t, 2.4, 8.2);
-  plates.push({ name: dusk, rect: room, a: 1, p: P, f: SCREEN });
+  plates.push({ ...dusk, rect: room });
   // 8–13: dusk to night; 13–26: across the street the lights go out one by one; then three in the morning
   const toNight = ramp(t, 8.5, 12.5);
   if (toNight > 0) plates.push({ name: "room", rect: room, a: toNight });
@@ -94,7 +96,7 @@ export function idle(t, tm, F, size) {
 
   const sub = SUBS.find(([a, b]) => t >= a && t < b);
   const sf = (a, b) => ramp(t, a, a + 0.45) * (1 - ramp(t, b - 0.45, b));
-  return { bg: [0.02, 0.02, 0.02], plates, inks, segs, texts, wins, rects, grain: 0.08,
+  return { bg: [0.02, 0.02, 0.02], plates, texts, wins, rects, grain: 0.08,
     sub: sub ? { text: sub[2], a: sf(sub[0], sub[1]) } : null,
     stamp: { text: clock(t, NIGHT), a: ramp(t, 2.0, 3.0) },
     cap: t > 2.2 && t < 9 ? { text: "被偷走的闲暇", a: sf(2.2, 9) } : null };

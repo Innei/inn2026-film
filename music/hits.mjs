@@ -5,8 +5,9 @@ const { checkScore, render, secondsAt } = await import(PS + "/dist/index.js");
 const OFFSET = 60 / 90; // one beat of sea before the first piano attack
 const parsed = checkScore(readFileSync(new URL("film.score", import.meta.url), "utf8"), "film.score");
 const r = render(parsed, "film", { perform: false });
-const at = (e) => OFFSET + secondsAt(r.clock, e.step + e.offset);
-const WANT = ["departure-harp", "pencil-keys", "page-keys", "sea-wash", "sea-glint", "motif", "fortune", "red-line", "dawn-wash", "spring-tune", "letter-open", "last-keys", "letter-tune", "reveal-bow", "line-keys", "meal-keys", "agents-keys", "agents-pizz", "card-pizz", "deal-pizz", "letter-harp", "market-hits", "kyoto-tune", "door", "theme", "answer", "end-keys", "after-keys", "winter-thread", "winter-marks", "opc-hold", "step-keys", "written-keys", "outline", "sunset", "sunset-harp", "date-ticks", "product", "other-work", "someone", "morning", "morning-left"];
+// A rolled piano chord in Winter is one cut, on its first note.
+const at = (e) => OFFSET + secondsAt(r.clock, e.part === "winter-thread" ? e.step : e.step + e.offset);
+const WANT = ["departure-harp", "pencil-keys", "page-keys", "sea-wash", "sea-glint", "motif", "fortune", "red-line", "dawn-wash", "spring-tune", "letter-open", "last-keys", "letter-tune", "reveal-bow", "line-keys", "meal-keys", "agents-keys", "agents-pizz", "card-pizz", "deal-pizz", "letter-harp", "market-hits", "kyoto-tune", "door", "theme", "answer", "end-keys", "after-keys", "winter-thread", "opc-hold", "step-keys", "written-keys", "outline", "sunset", "sunset-harp", "date-ticks", "product", "other-work", "someone", "morning", "morning-left"];
 const by = {};
 for (const e of r.events) if (WANT.includes(e.part)) (by[e.part] ||= []).push(+at(e).toFixed(3));
 for (const k in by) by[k] = [...new Set(by[k])].sort((a, b) => a - b);

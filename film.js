@@ -30,6 +30,7 @@ export const CUES = [
 ];
 export const IMAGES = Object.fromEntries([
   ...[...PRINTS, "215-31"].map((n) => [n, `assets/photos/${n}.jpg`]),
+  ["bay", "assets/new-year-bay.jpg"],
   ["classroom", "assets/classroom.jpg"], ["dinner", "assets/dinner.jpg"], ...Object.entries(PROLOGUE.images), ...Object.entries(IDLE.images), ...Object.entries(MAKER.images), ...Object.entries(ABROAD.images), ...Object.entries(LAIWU.images), ...Object.entries(FINALE.images), ...Object.entries(WINTER.images), ...Object.entries(LETTER_ART), ...Object.entries(POST.images),
 ]);
 export const LINES = { gyudon: "lines/gyudon.json", classroom: "lines/classroom.json", dinner: "lines/dinner.json", ...PROLOGUE.lines, ...IDLE.lines, ...ABROAD.lines, ...FINALE.lines, ...LAIWU.lines };
