@@ -60,7 +60,7 @@ export class NewYear {
     g.setTransform(ink.dpr, 0, 0, ink.dpr, 0, 0);
     g.globalCompositeOperation = "lighter";
     g.lineCap = "round";
-    for (const shot of this.shots) drawShell(g, w, h, shot, this.elapsed);
+    for (const shot of this.shots) drawShell(g, w, h, shot, this.elapsed, ink.dpr);
     g.restore();
   }
 }

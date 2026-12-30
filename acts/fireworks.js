@@ -114,7 +114,7 @@ function rocket(g, shot, x, y, h, t) {
   }
 }
 
-function starLight(g, s, t, x, y, h, willow) {
+function starLight(g, s, t, x, y, h, willow, pixel) {
   const age = t - s.born;
   if (age < 0 || age > s.life) return;
   const fade = clamp((1 - age / s.life) * 3);
@@ -124,7 +124,10 @@ function starLight(g, s, t, x, y, h, willow) {
   const flicker = Math.sin(s.phase + age * s.flash);
   const light = fade * (willow && age > 0.65 ? 0.58 + 0.42 * flicker : 0.86 + 0.14 * flicker);
   const hue = s.tip && age < 0.38 + 0.035 * Math.sin(s.phase) ? gold : s.tip || s.hue;
-  const size = Math.max(0.95, h * (s.trail ? 0.0033 : 0.0056)) * s.weight;
+  // Keep a one-device-pixel core on phones. Let the halo keep shrinking
+  // with the sky so the separate globes in 千輪 do not merge into white.
+  const scale = h * (s.trail ? 0.0033 : 0.0056) * s.weight;
+  const size = Math.max(pixel, scale);
   if (s.trail) {
     const segments = willow ? 9 : 4;
     let ax = px, ay = py;
@@ -146,7 +149,9 @@ function starLight(g, s, t, x, y, h, willow) {
       if (back === 0) break;
     }
   }
-  glow(g, px, py, size * 5.6, hue, light * 0.83);
+  const smallBloom = s.born > 0 && s.trail < 0.1;
+  const bloom = smallBloom ? 0.2 + 0.38 * clamp(age * 5) : 0.83;
+  glow(g, px, py, scale * (smallBloom ? 4 : 5.6), hue, light * bloom);
   g.globalAlpha = clamp(light);
   g.fillStyle = s.trail ? ivory : hue;
   g.fillRect(px - size / 2, py - size / 2, size, size);
@@ -162,7 +167,7 @@ function starLight(g, s, t, x, y, h, willow) {
   g.fillRect(rx, ry, h * (0.009 + 0.04 * depth), Math.max(0.8, h * 0.003));
 }
 
-export function drawShell(g, w, h, shot, time) {
+export function drawShell(g, w, h, shot, time, dpr) {
   const t = time - shot.at;
   if (time < shot.start || t >= 2.7) return;
   const x = w * shot.x, y = h * shot.y, r = h * shot.radius;
@@ -175,5 +180,5 @@ export function drawShell(g, w, h, shot, time) {
   for (const b of shot.breaks) if (t >= b.time) {
     glow(g, x + b.x * h, y + b.y * h, r * 0.37, ivory, 0.89 * Math.exp((b.time - t) * 16));
   }
-  for (const s of shot.stars) starLight(g, s, t, x, y, h, shot.kind === "willow");
+  for (const s of shot.stars) starLight(g, s, t, x, y, h, shot.kind === "willow", 1 / dpr);
 }
