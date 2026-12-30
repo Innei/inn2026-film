@@ -29,6 +29,8 @@ for (const engine of [chromium, webkit]) {
       await p.mouse.move(to, 668, { steps: 6 }); // release outside the bar
       await p.mouse.up();
     };
+    const duration = await p.evaluate(() => __cut.duration);
+    const atPixel = x => duration * x / p.viewportSize().width;
     const time = () => p.evaluate(() => __cut.t);
     const advancing = async () => {
       const before = await time();
@@ -40,7 +42,7 @@ for (const engine of [chromium, webkit]) {
     await drag(240, 480);
     await p.waitForFunction(() => document.querySelector("#status").textContent.includes("缓冲"));
     const at = await time();
-    assert(Math.abs(at - 192) < 0.2);
+    assert(Math.abs(at - atPixel(480)) < 0.2);
     await p.waitForSelector("#notice:enabled");
     assert.equal(await time(), at);
     fail = false;
@@ -61,13 +63,13 @@ for (const engine of [chromium, webkit]) {
     if (mobile) await bar.tap({ position: { x: 755, y: 7 } });
     else await drag(550, 755);
     await advancing();
-    assert(Math.abs(await time() - 302) < 2);
+    assert(Math.abs(await time() - atPixel(755)) < 2);
     if (mobile) {
       await p.keyboard.press("ArrowRight");
-      assert(await time() > 304);
+      assert(await time() > atPixel(755) + 2);
     } else {
       await p.mouse.wheel(0, 400);
-      await p.waitForFunction(() => __cut.t > 306);
+      await p.waitForFunction(t => __cut.t > t, atPixel(755) + 4);
     }
     await advancing();
     await p.evaluate(() => { __cut.seek(__cut.duration - 0.4); __cut.play(); });

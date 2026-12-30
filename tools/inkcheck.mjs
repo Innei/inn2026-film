@@ -10,7 +10,7 @@ try {
   const page = await browser.newPage({ viewport: { width: 1024, height: 576 } });
   await page.goto(url.href);
   await page.waitForFunction(() => window.__cut);
-  for (const time of [MARK.Paint - 5, MARK.Finale + 11, MARK.Paint - 5]) {
+  for (const time of [MARK.Title - 3, MARK.Finale + 11, MARK.Title - 3]) {
     await page.evaluate(async (t) => {
       __cut.seek(t);
       await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));

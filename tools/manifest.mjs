@@ -1,6 +1,6 @@
 // Sizes of every image and when each image or line drawing is on screen, so the player can stream them
 // instead of holding the whole film in memory. Run after changing acts or assets: node tools/manifest.mjs
-import { HITS } from "../music/hits.js";
+import { HITS } from "../acts/timing.js";
 import { execFileSync } from "node:child_process";
 import { writeFileSync } from "node:fs";
 const root = new URL("..", import.meta.url).pathname;

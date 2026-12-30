@@ -3,7 +3,7 @@ title   来路 · 电影版  The Road Behind (film cut)
 by      Innei & Claude
 after   邱有句《云村的告别》
 # Scored to the film 《2026 · 在真实与虚构之间》: one piece, one render. Section marks are film cues.
-# D major is the waking world, E major is the dream. The music starts at film 0:02.
+# D major is the waking world, E major is the dream. The first attack follows one beat of sea.
 
 instruments
   piano    piano
@@ -17,8 +17,6 @@ piece film  来路 · 在真实与虚构之间
   key     D major
 
   chords prelude  — bass | voicing
-    D        D2  | D4 F#4 A4
-    G/D      D2  | B3 D4 G4
     D        D2  | D4 F#4 A4
     A/C#     C#2 | C#4 E4 A4
 
@@ -37,12 +35,6 @@ piece film  来路 · 在真实与虚构之间
     A/C#     C#2 | C#4 E4 A4
     Bm       B1  | B3 D4 F#4
     Asus4    A2  | A3 D4 E4
-
-  chords paint  — the painting develops; IV to V, so the title lands on I
-    G        G2  | B3 D4 G4
-    D/F#     F#2 | A3 D4 F#4
-    Em7      E2  | B3 D4 E4 G4
-    A        A2  | A3 C#4 E4 A4
 
   chords sleep
     G        G2  | B3 D4 G4
@@ -275,12 +267,6 @@ piece film  来路 · 在真实与虚构之间
   part harp-roll  harp  mp
     1     t1+8va t2+8va t3+8va bass+15ma   h.  roll s
 
-  part harp-arp  harp  mp
-    1     bass+8va    h.  soft
-    1&    t1+8va      h   softer
-    2     t2+8va      h   softer
-    2&    t3+8va      h   softer
-
   part pizz  violins pizz.  mf
     2     t1+8va      e
     4     t3+8va      e
@@ -289,15 +275,15 @@ piece film  来路 · 在真实与虚构之间
     1     Ped.
 
   part sea-drone  piano  once  mp
-    1.1   D2          w+w   pp
-    1.1   D3          w+w   ppp
+    1.1   D2          w     pp
+    1.1   D3          w     ppp
 
   part sea-wash  harp  once  mp  — the photo turns to paper
-    3.1   D4 F#4 A4 D5 F#5 A5 D6   h.  pp  roll s
+    1.3   D4 F#4 A4 D5 F#5 A5 D6   h   ppp  roll s
 
   part sea-glint  harp  once  mp  — the glint the painting grows from
-    3.4   F#6         h     ppp
-    4.2&  A6          q     pppp
+    2.1   F#6         q     pppp
+    2.2&  A6          q     pppp
 
   part motif  piano  once  lead  mp  — only the first bar; the answer waits for the end of the film
     1.1   F#5         h     mp
@@ -348,13 +334,13 @@ piece film  来路 · 在真实与虚构之间
   part dawn-wash  harp  once  mp
     6.1   D4 G4 B4 D5 G5 B5      h.  pp  roll s
   part dawn-hold  piano  once  mp  — three beats of G, then the question in silence
-    1.1   G2 D3       h.    p
+    1.1   G2 D3       h.    pp
     1.1   B3 D4 G4    h.    pp  roll 30ms
     1.1   Ped.
     1.4   *
 
   part card-low  piano  once  mp
-    1.1   D3          q     mp
+    1.1   D3          q     p
 
   part card-pizz  violins pizz.  once  mp  — one pluck per project card, five eighths apart
     2.1   A5    e   mf
@@ -368,9 +354,13 @@ piece film  来路 · 在真实与虚构之间
     1     bass+8va    q
     3     bass+8va    q   soft
 
-  part market-hits  piano  once  mp  — 入场 at the top; the floor falls out at 110
+  part market-hits  piano  once  mp  — peak, -50%, flat line, revenue
     1.4   B5 D6 F#6   q     mp  >
-    4.1   E1 E2       w     mp  >
+    3.1   *
+    3.1   D2 D3       h.    mp  >
+    4.1   E2          w     pp  soft
+    4.1   Ped.
+    5.1   Ped.
     5.1   A2 G3 C#4 E4      h.  pp  roll 40ms
 
   part tokyo-tune  piano  once  lead  mp  — the first half of the tune, sung on the trip
@@ -425,7 +415,7 @@ piece film  来路 · 在真实与虚构之间
     2.4   C#6   e   p
 
   part meal-keys  piano  once  mp
-    1.1   D3          h     p
+    1.1   D3          h     pp
     3.1   D5          h     p
     3.3   B4          h     p
     4.1   C#5         h     pp
@@ -625,7 +615,7 @@ piece film  来路 · 在真实与虚构之间
   part written-keys  piano  once  pp
     1.1   F#4  q
     1.3   E4   e   ppp
-    2.2   D4   q   pppp
+    2.2   D4   w+h   ppp
 
   part outline  piano  once  pp
     1.1   *
@@ -659,10 +649,10 @@ piece film  来路 · 在真实与虚构之间
     11.1& A4 e late 225ms
     11.3  A4 e
     11.4  A4 e
-    12.1  A4 e
-    12.2  A4 e
-    12.3  A4 e
-    12.4& A4 e ppp late 175ms
+    12.1  A4 e soft
+    12.2  A4 e ppp
+    12.3  A4 e ppp soft
+    12.4& A4 e pppp late 175ms
 
   part product  piano  once  pp
     13.3  A5   q  late 100ms
@@ -707,49 +697,47 @@ piece film  来路 · 在真实与虚构之间
     2.1&  D2     h+s  ppp  late 25ms
     2.1&  A3 D4  h+s  late 25ms
 
-  form  — live cue times in film.sections.json (add 2s)
-    Sea  prelude  loudness -25.5  — the real sea, the photo turns to paper
-      sea-drone, sea-wash, sea-glint, flow ppp 70% bars 4-4, pedal
-    Paint  paint  loudness -23.5  — the painting develops from the glint
-      harp-arp pp, flow p 75%, cello-pad pp 55% bars 3-4, pedal
-    Title  motif  loudness -21.5  — only the first bar of the tune; E5 brings the title in
+  form  — the film opens one quarter note before the score
+    Sea  prelude  loudness -24.5  — hold the low piano until the photo dissolves
+      sea-drone 85%, fermata 1.1, sea-wash 68%, sea-glint 52%, flow ppp 90% bars 2-2, pedal
+    Title  motif  loudness -22  — only the first bar of the tune; the first attack brings the title in
       motif, sparse p 85%-60%, cello-pad p>pp, pedal, breath
-    Winter  winter  loudness -24  — 寒冬未尽
-      winter-thread, winter-light, winter-marks, fermata 6.3, fermata 9.4&, rit. from 12.4& to q = 45
-    Idle  theme  loudness -21  — desk, room, 24 agent attacks
-      a tempo, idle-desk, tick pp 75% bars 2-6, agents-keys, agents-pizz
-    Sleep  sleep  loudness -21  — 大睡理论: red line climbs, blue line stays
-      stream pp 70%, cello-pad pp 60%, red-line, blue-line bars 1-5, dawn-wash, violin-pad pppp bars 6-6, pedal
-    Dawn  dawn  loudness -23  — three beats of G; 到底谁才是谁的奴隶呢 in silence
+    Winter  winter  loudness -24.5  — 寒冬未尽
+      winter-thread, winter-light 100%-45%, winter-marks, fermata 6.3, fermata 9.4&, rit. from 12.4& to q = 45
+    Idle  theme  loudness -22.5  — desk, room, 24 agent attacks
+      a tempo, idle-desk 82%, tick pp 75% bars 2-6, agents-keys, agents-pizz 65%-105%
+    Sleep  sleep  loudness -22.5  — 大睡理论: red line climbs, blue line stays
+      stream pp 70%, cello-pad pp 60%, red-line 74%-100%, blue-line bars 1-5, dawn-wash 80%, violin-pad pppp 75% bars 6-6, pedal
+    Dawn  dawn  loudness -24  — three beats of G; 到底谁才是谁的奴隶呢 in silence
       dawn-hold
-    Cards  cards  loudness -21  — one pluck per project card
-      card-low, card-pizz, flow p 75% bars 2-3, flow-hi p 75% bars 4-4, flow2 p 75% bars 5-5, pedal
-    Market  market  loudness -20.5  — 入场, crash, milestone
-      stream mp 85% bars 1-2, cello-short bars 1-3, sparse p bars 1-3, market-hits, pedal
+    Cards  cards  loudness -22  — one pluck per project card
+      card-low 80%, card-pizz 80%-100%, flow p 75% bars 2-3, flow-hi p 75% bars 4-4, flow2 p 75% bars 5-5, pedal
+    Market  market  loudness -22  — peak, loss, OPC, milestone
+      stream mp 85% bars 1-2, cello-short bars 1-2, sparse p bars 1-2, market-hits, pedal bars 1-2
     Opc  opc  loudness -25  — the flat line
       opc-hold, rit. from 2.4a to q = 80
     Departure  departure  loudness -28  — 他乡的日常
       departure-harp
     Tokyo  tokyo  loudness -21
       tokyo-tune, pizz p 70% bars 1-1, sparse p 80%, pedal
-    Train  train  loudness -21  — the sea from the train window
-      train-tune, violin-pad pp, harp-roll pp, sparse p 75%, pedal, rit. from 1.4a to q = 60
+    Train  train  loudness -22.5  — the sea from the train window
+      train-tune, violin-pad pp 65%, harp-roll pp 80%, sparse p 75%, pedal, rit. from 1.4a to q = 60
     Fog  fog  loudness -23  — 大室山, rain and fog
       fog-cello, fog-keys, accel. from 1.4a to q = 80
-    Kyoto  kyoto  loudness -20  — 凶 → 大吉, Kyoto, Nagoya
-      accel. from 6.1 to q = 90, kyoto-tune, fortune, flow p 85% bars 2-6, cello-pad pp 70% bars 3-6, violin-pad pp bars 2-4, harp-roll p bars 2-5, kyoto-strings, pedal bars 2-6
-    Meals  meals  loudness -21.5  — nine prints, nine plucks
+    Kyoto  kyoto  loudness -21.5  — 凶 → 大吉, Kyoto, Nagoya
+      accel. from 6.1 to q = 90, kyoto-tune, fortune, flow p 85%-55% bars 2-6, cello-pad pp 70% bars 3-6, violin-pad pp 75%-45% bars 2-4, harp-roll p 70% bars 2-3, kyoto-strings, pedal bars 2-6
+    Meals  meals  loudness -23.5  — nine prints, nine plucks
       deal-pizz, meal-keys, pedal, rit. from 4.4a to q = 72
     Pencil  pencil  loudness -28  — 梦里又见故人
       pencil-keys
     Spring  spring  loudness -22.5  — the dream: a classroom, the desk mate
-      spring-tune, spring-cello, sparkle, violin-pad pppp 70%, sparse pp 70% bars 2-4, pedal
-    Door  door  loudness -19.5  — into E
+      spring-tune, spring-cello, sparkle, violin-pad pppp 55%, sparse pp 70% bars 2-4, pedal
+    Door  door  loudness -20.5  — into E
       a tempo, door, violin-pad p<mf, harp-roll p bars 1-1, sparse mp 80% bars 1-1, door-pedal
-    Dinner  theme in E  loudness -16.5  — the only tutti
-      theme, violin-theme mf bars 1-5, flow mf bars 1-3, flow-hi mf bars 4-4, flow2 mf bars 5-6, stream mf 85% bars 3-4, cello-pad bars 1-6, violin-high p bars 1-4, harp-roll mf bars 1-2, dinner-close, dinner-cello, pedal bars 1-6, rit. from 8.4a to q = 72
+    Dinner  theme in E  loudness -17  — the only tutti
+      theme, violin-theme mf bars 1-5, flow mf bars 1-3, flow-hi mf bars 4-4, flow2 mf bars 5-6, stream mf 85% bars 3-4, cello-pad bars 1-6, violin-high p 75% bars 1-4, harp-roll mf 75% bars 1-2, dinner-close, dinner-cello, pedal bars 1-6, rit. from 8.4a to q = 72
     After  after in E  loudness -26.5  — the letter to her, three lines on three piano attacks
-      after-keys, after-cello
+      after-keys, after-cello 72%
     Step  step  loudness -25  — the call
       a tempo, step-keys
     Page  page  loudness -30  — 字里行间的我
@@ -760,34 +748,34 @@ piece film  来路 · 在真实与虚构之间
       a tempo, pedal pppp bars 1-1, rit. from 5.4a to q = 80
     Letter  letter-open  loudness -26.5  — ChatGPT's letter: 亲爱的 Innei
       letter-open
-    World  letter-world  loudness -24.5  — 理解世界
-      sparse pp 70%, pedal
+    World  letter-world  loudness -26  — 理解世界
+      sparse pp 65%-80%, pedal
     Turn  letter-turn  loudness -23.5  — 爱与同频 · 职业与创造 · 关于未来
       letter-tune, sparse pp 65%, cello-pad ppp 60% bars 4-10, pedal
     Last  letter-last  loudness -24  — 写在最后; five harp notes draw the staff
       last-keys, letter-harp
-    Reveal  theme  loudness -20  — the score page: the music was his all along
+    Reveal  theme  loudness -20.5  — the score page: the music was his all along
       a tempo, theme mp, sparse mp 90% bars 1-4, flow p 75% bars 5-8, reveal-bow, pedal
     Line  line  loudness -22.5  — one line left
       line-keys, pedal
-    Finale  coda  loudness -21  — 三亚 · 明天以后
-      outline, sunset, sunset-harp, date-ticks, product, other-work, someone, morning, morning-left
+    Finale  coda  loudness -22  — 三亚 · 明天以后
+      outline, sunset 85%, sunset-harp 80%, date-ticks, product 85%, other-work 85%, someone 48%, morning, morning-left 80%
     End  end  loudness -24  — 落款
       answer, end-keys
 
   perform off
 
   mix  — playback balance; the score and MIDI ignore it
-    violin-theme   +13 dB  attack 200ms
+    violin-theme   +10 dB  attack 200ms
     violin-pad     +6 dB
-    red-line       +5 dB  attack 300ms
-    kyoto-strings  +10 dB  attack 250ms
-    pizz           +11 dB
-    agents-pizz    +11 dB
-    card-pizz      +11 dB
-    deal-pizz      +11 dB
-    sparkle        -4 dB
-    letter-harp    +2 dB
+    red-line       -1 dB  attack 300ms
+    kyoto-strings  +6 dB  attack 250ms
+    pizz           +6 dB
+    agents-pizz    +5 dB
+    card-pizz      +5 dB
+    deal-pizz      +8 dB
+    sparkle        -10 dB
+    someone        -4 dB
 
   space  decay 2.8s  predelay 24ms  damp 6000 Hz  wet -11 dB
   master  -20 LUFS  ceiling -1 dBTP

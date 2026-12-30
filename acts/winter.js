@@ -11,8 +11,8 @@ const PHOTO_HORIZON = 0.64; // the waterline under the yachts
 const [, , wake, hand, code, product, drawer, paper, doubt, age, room] = hits("winter", "winter-thread");
 const [m35, mStrike, m26] = hits("winter", "winter-marks");
 const SUBS = [
-  [0.4, 4.3, "今年的年终总结怎么也绕不开 AI。"],
-  [4.4, 10.3, "以前觉得即便 AI 能写代码，工程架构、产品设计这些还是有一定门槛的。"],
+  [0.4, 4.3, "以前我觉得，即便 AI 能写代码，"],
+  [4.4, 10.3, "工程架构、产品设计这些，还是有一定门槛的。"],
   [10.4, 14.95, "现在越来越多没有接触过编程的人也能做出自己的产品了。"],
   [drawer, paper - 0.1, "我原本掌握的这些技能，好像也就没有多少竞争力了。"],
   [paper, mStrike - 0.12, "以前我还挺乐观的，觉得程序员到了 35 岁才会有中年危机。"],
@@ -21,7 +21,7 @@ const SUBS = [
   [33.45, 37.9, "可能是程序员的最后一个寒冬了，再也没有下一次了。"],
 ];
 export function winter(t, tm, F, size) {
-  const W = F.w, H = F.h, hy = horizonAt(38, F, size), plates = [], inks = [], segs = [], texts = [], wins = [];
+  const W = F.w, H = F.h, hy = horizonAt(26, F, size), plates = [], inks = [], segs = [], texts = [], wins = [];
   // the prologue's paper and line give way to the photo; its waterline sits on the same line
   const photoA = ramp(t, 0.0, 1.4) * (1 - ramp(t, wake, wake + 0.4));
   plates.push({ kind: 3, rect: [0, 0, W, H], a: 1 });

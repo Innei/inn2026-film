@@ -1,6 +1,7 @@
 // Section markers live on the rendered music clock. Each drawing keeps its own coordinates
 // so a tempo change affects motion, captions and scrubbing together, including across ritardandos.
 import { HITS, SECTIONS, AUDIO_SECONDS } from "../music/hits.js";
+export { HITS };
 
 export const MARK = Object.fromEntries(SECTIONS.map(({ mark, t }) => [mark, t]));
 const musicEnd = MARK.Sea + AUDIO_SECONDS;
@@ -24,7 +25,7 @@ export function warp(points) {
 
 // [act, music entrance, animation length, additional (music time, animation time) anchors]
 const seq = [
-  ["prologue", 0, 38, [MARK.Sea, 2], [MARK.Paint, 14], [MARK.Title, 26]],
+  ["prologue", 0, 26, [MARK.Title, 14]],
   ["winter", MARK.Winter, 38],
   ["idle", MARK.Idle, 48, [MARK.Sleep, 24], [MARK.Dawn, 42]],
   ["maker", MARK.Cards, 36, [MARK.Market, 15], [MARK.Opc, 30]],

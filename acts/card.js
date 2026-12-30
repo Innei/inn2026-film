@@ -1,7 +1,6 @@
 // A chapter starts with its intertitle. Shorter scenes within it remain seekable,
 // but only a change of subject earns a pause in the music.
-import { HITS } from "../music/hits.js";
-import { AT, MARK } from "./timing.js";
+import { AT, MARK, HITS } from "./timing.js";
 import { STEP_Y } from "./step.js";
 
 const titleBar = (MARK.Winter - MARK.Title) / 4;

@@ -6,17 +6,17 @@ import { POST } from "../acts/post.js";
 import { compose, CUES, AT, DURATION } from "../film.js";
 import { CARDS } from "../acts/card.js";
 import { SIZES } from "../assets.js";
-import { HITS, SECTIONS } from "../music/hits.js";
+import { HITS, MARK } from "../acts/timing.js";
 
 const cue = CUES[0];
 const spans = JSON.parse(readFileSync(new URL("../music/film.sections.json", import.meta.url)));
 const path = new URL("../" + cue.src, import.meta.url).pathname;
 const duration = Number(execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path]));
-assert(Math.abs(duration - cue.dur) < 0.03, "Cue truncates or outlasts the soundtrack");
+assert(Math.abs(duration - cue.from - cue.dur) < 0.03, "Cue truncates or outlasts the soundtrack");
 assert(Math.abs(cue.dur + cue.at - AT.credits) < 0.001, "Credits should start as the score ends");
 for (const span of spans) {
-  const entrance = SECTIONS.find(s => s.mark === span.mark).t;
-  assert(Math.abs(entrance - cue.at - span.start) <= 0.001, span.mark + " has drifted from the render");
+  const entrance = MARK[span.mark];
+  assert(Math.abs(entrance - cue.at + cue.from - span.start) <= 0.001, span.mark + " has drifted from the render");
 }
 
 const scene = t => compose(t, t, { w: 1440, h: 1440 / 2.39 }, SIZES);
@@ -65,9 +65,9 @@ changes(HITS["deal-pizz"], s => s.plates.filter(p => p.name && p.a > 0).map(p =>
 changes(HITS["date-ticks"], s => s.stamp?.text);
 // Read the turns from the rendered scene, including the transition to the
 // signature. At each crossing the two pages should meet on a piano attack.
-const letterOnsets = [SECTIONS.find(s => s.mark === "World").t, ...HITS["letter-tune"], ...HITS["last-keys"]];
+const letterOnsets = [MARK.World, ...HITS["letter-tune"], ...HITS["last-keys"]];
 let previousEdge, turns = 0;
-for (let t = SECTIONS.find(s => s.mark === "Letter").t; t < SECTIONS.find(s => s.mark === "Reveal").t; t += 1/60) {
+for (let t = MARK.Letter; t < MARK.Reveal; t += 1/60) {
   const { plates } = scene(t);
   const fold = plates.find(p => p.kind === 4);
   if (!fold) { previousEdge = undefined; continue; }
@@ -90,6 +90,14 @@ for (const t of HITS["card-pizz"]) {
   assert(height(t) > height(t - 0.35) && height(t) >= height(t + 0.25), "Card did not settle at " + t);
   checked++;
 }
+// The low piano accent belongs to the loss, while the chart is still visible.
+const [peak, loss, flat, revenue] = HITS["market-hits"];
+const visible = (t, text) => scene(t).texts.some(o => o.s === text && o.alpha > 0.5);
+assert(visible(peak + 0.25, "买在了山顶") && !visible(peak + 0.25, "-50%"));
+assert(!visible(loss - 1/30, "-50%") && visible(loss + 1/30, "-50%"), "Loss misses the bass attack");
+assert(visible(loss + 0.5, "买在了山顶") && visible(loss + 0.5, "-50%"), "Hold the loss before the OPC transition");
+assert(!visible(flat, "-50%") && !visible(revenue - 0.1, "MRR $100") && visible(revenue + 0.25, "MRR $100"));
+checked += 3;
 // Follow the actual viewport through the scan, including both zooms.
 const seen = new Set();
 for (let t = HITS.answer[1] + 1/60; t < AT.credits; t += 1/60) {

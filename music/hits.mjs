@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 const PS = "/Users/innei/git/innei-repo/plainscore";
 const { checkScore, render, secondsAt } = await import(PS + "/dist/index.js");
-const OFFSET = 2; // the music starts at film 0:02
+const OFFSET = 60 / 90; // one beat of sea before the first piano attack
 const parsed = checkScore(readFileSync(new URL("film.score", import.meta.url), "utf8"), "film.score");
 const r = render(parsed, "film", { perform: false });
 const at = (e) => OFFSET + secondsAt(r.clock, e.step + e.offset);

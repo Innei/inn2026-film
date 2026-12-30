@@ -108,13 +108,13 @@ function layout() {
 }
 
 let lastTyped = 0, actx = null, lastKeys = 0;
-function click() {
+function click(level) {
   try {
     actx = actx || new AudioContext();
     const len = 0.03, buf = actx.createBuffer(1, actx.sampleRate * len, actx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 6);
     const src = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain();
-    f.type = "bandpass"; f.frequency.value = 1800 + Math.random() * 900; f.Q.value = 1.2; g.gain.value = 0.22;
+    f.type = "bandpass"; f.frequency.value = 1800 + Math.random() * 900; f.Q.value = 1.2; g.gain.value = level;
     src.buffer = buf; src.connect(f).connect(g).connect(actx.destination); src.start();
   } catch {}
 }
@@ -151,7 +151,11 @@ function draw(tm) {
   const chat = drawType(glyphs, ink, s, F, tm, { name, hover,
     notice: status.textContent, retry: !notice.disabled, replay: !replay.hidden,
     time: hovering || scrubbing || (started && !playing && t < DURATION) ? clock : "", hint: !started && t <= 0.2 });
-  if (playing && !stalled && (s.keys > lastKeys || chat?.keys > lastTyped)) click();
+  if (playing && !stalled) {
+    // Leave the soft piano audible under the headings. The chat has no score.
+    if (s.keys > lastKeys) click(0.13);
+    else if (chat?.keys > lastTyped) click(0.22);
+  }
   lastKeys = s.keys ?? 0; lastTyped = chat?.keys ?? 0;
 
   // Keep a nonvisual transcript. Layout never reads DOM text or browser font metrics.

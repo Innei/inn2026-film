@@ -52,7 +52,7 @@ export const sunsetHorizon = (F, size) => { const r = coverOf(F.w, F.h, size)("s
 export function finale(t, tm, F, size) {
   if (t >= answer[1]) return article(t - answer[1], answer[2] - answer[1], LEN - answer[1], F, size);
   const W = F.w, H = F.h, cover = coverOf(W, H, size), plates = [], inks = [], segs = [], sparks = [];
-  const line0 = horizonAt(38, F, size); // the film's first line, where it will end
+  const line0 = horizonAt(26, F, size); // the film's first line, where it will end
   // paper under everything drawn
   plates.push({ kind: 3, rect: [0, 0, W, H], a: 1 });
 

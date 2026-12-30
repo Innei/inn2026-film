@@ -26,7 +26,6 @@ const RUN = {
 };
 export const ACTS = TIMING.map(act => ({ ...act, run: RUN[act.id] }));
 export const CUES = [
-  // music/film.score, rendered with the resume's samples by music/render.mjs; it starts at 0:02 and is one continuous take
   { src: "assets/score-film.mp3", at: MARK.Sea, from: 0, dur: AT.credits - MARK.Sea },
 ];
 export const IMAGES = Object.fromEntries([

@@ -4,7 +4,7 @@ import { strict as assert } from "node:assert";
 import { chromium, webkit } from "playwright";
 import { CARDS } from "../acts/card.js";
 import { AT } from "../film.js";
-import { HITS } from "../music/hits.js";
+import { HITS, MARK } from "../acts/timing.js";
 
 const url = new URL(process.argv[2] || "http://127.0.0.1:41730/");
 url.searchParams.set("noplay", "1");
@@ -52,7 +52,7 @@ for (const [engine, width, height] of [[chromium, 1280, 720], [webkit, 390, 844]
     const hide = await page.addStyleTag({ content: "#type{visibility:hidden}" });
     const blank = await frame(AT.end);
     await hide.evaluate(el => el.remove());
-    const times = [0, 2.1, 26.3, AT.winter + 9.6, AT.winter + 27, AT.dream + 63, AT.memory + 11, AT.memory2 + 21, AT.memory2 + 33.75, AT.memory2 + 42.8, AT.credits - 3, AT.end - 3, AT.end,
+    const times = [0, 2.1, 5.2, MARK.Title + 3, AT.winter + 9.6, AT.winter + 27, AT.dream + 63, AT.memory + 11, AT.memory2 + 21, AT.memory2 + 33.75, AT.memory2 + 42.8, AT.credits - 3, AT.end - 3, AT.end,
       ...CARDS.map(c => (c.from + c.to) / 2)];
     const reference = [];
     for (const t of times) {

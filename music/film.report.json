@@ -2,369 +2,359 @@
  "title": "来路 · 电影版  The Road Behind (film cut)",
  "piece": "来路 · 在真实与虚构之间",
  "variant": null,
- "seconds": 433.0403125,
+ "seconds": 418.38722916666666,
  "target": -20,
  "ceiling": -1,
- "integrated": -20.000499355215638,
- "range": 11.768906232930359,
- "truePeak": -0.9999962237887732,
- "gain": 9.65861486983087,
+ "integrated": -20.000040707250815,
+ "range": 10.728288889751596,
+ "truePeak": -0.9999968046792234,
+ "gain": 11.78950996655325,
  "limiter": {
-  "maxReduction": 5.596603296612636,
-  "overOneDb": 0.22870833333333335
+  "maxReduction": 0.6680106243430273,
+  "overOneDb": 0
  },
  "sections": [
   {
    "mark": "Sea",
-   "label": "the real sea, the photo turns to paper",
+   "label": "hold the low piano until the photo dissolves",
    "start": 0,
-   "end": 10.666666666666668,
-   "target": -25.5,
-   "compensation": 1.33,
-   "measured": -24.4,
-   "diff": 1.1
-  },
-  {
-   "mark": "Paint",
-   "label": "the painting develops from the glint",
-   "start": 10.666666666666668,
-   "end": 21.333333333333325,
-   "target": -23.5,
-   "compensation": 0.81,
-   "measured": -22.4,
-   "diff": 1.1
+   "end": 6.666666666666664,
+   "target": -24.5,
+   "compensation": 3.15,
+   "measured": -22.79,
+   "diff": 1.71
   },
   {
    "mark": "Title",
-   "label": "only the first bar of the tune; E5 brings the title in",
-   "start": 21.333333333333325,
-   "end": 31.999999999999954,
-   "target": -21.5,
-   "compensation": 2.59,
-   "measured": -20.4,
-   "diff": 1.1
+   "label": "only the first bar of the tune; the first attack brings the title in",
+   "start": 6.666666666666664,
+   "end": 17.33333333333334,
+   "target": -22,
+   "compensation": 0.48,
+   "measured": -20.29,
+   "diff": 1.71
   },
   {
    "mark": "Winter",
    "label": "寒冬未尽",
-   "start": 31.999999999999954,
-   "end": 65.7777777777779,
-   "target": -24,
-   "compensation": 4.13,
-   "measured": -22.9,
-   "diff": 1.1
+   "start": 17.33333333333334,
+   "end": 51.111111111111164,
+   "target": -24.5,
+   "compensation": 2.34,
+   "measured": -22.82,
+   "diff": 1.68
   },
   {
    "mark": "Idle",
    "label": "desk, room, 24 agent attacks",
-   "start": 65.7777777777779,
-   "end": 87.11111111111093,
-   "target": -21,
-   "compensation": 5.98,
-   "measured": -20.82,
-   "diff": 0.18
+   "start": 51.111111111111164,
+   "end": 72.44444444444447,
+   "target": -22.5,
+   "compensation": 5.7,
+   "measured": -20.87,
+   "diff": 1.63
   },
   {
    "mark": "Sleep",
    "label": "大睡理论: red line climbs, blue line stays",
-   "start": 87.11111111111093,
-   "end": 103.1111111111107,
-   "target": -21,
-   "compensation": -1.23,
-   "measured": -19.9,
-   "diff": 1.1
+   "start": 72.44444444444447,
+   "end": 88.44444444444424,
+   "target": -22.5,
+   "compensation": 0.99,
+   "measured": -20.79,
+   "diff": 1.71
   },
   {
    "mark": "Dawn",
    "label": "three beats of G; 到底谁才是谁的奴隶呢 in silence",
-   "start": 103.1111111111107,
-   "end": 108.44444444444396,
-   "target": -23,
-   "compensation": 2.35,
-   "measured": -22.11,
-   "diff": 0.89
+   "start": 88.44444444444424,
+   "end": 93.7777777777775,
+   "target": -24,
+   "compensation": 1.75,
+   "measured": -22.5,
+   "diff": 1.5
   },
   {
    "mark": "Cards",
    "label": "one pluck per project card",
-   "start": 108.44444444444396,
-   "end": 121.7777777777771,
-   "target": -21,
-   "compensation": 3.77,
-   "measured": -19.9,
-   "diff": 1.1
+   "start": 93.7777777777775,
+   "end": 107.11111111111065,
+   "target": -22,
+   "compensation": 1.65,
+   "measured": -20.29,
+   "diff": 1.71
   },
   {
    "mark": "Market",
-   "label": "入场, crash, milestone",
-   "start": 121.7777777777771,
-   "end": 135.11111111111055,
-   "target": -20.5,
-   "compensation": 1.1,
-   "measured": -19.4,
-   "diff": 1.1
+   "label": "peak, loss, OPC, milestone",
+   "start": 107.11111111111065,
+   "end": 120.44444444444379,
+   "target": -22,
+   "compensation": -1.05,
+   "measured": -20.29,
+   "diff": 1.71
   },
   {
    "mark": "Opc",
    "label": "the flat line",
-   "start": 135.11111111111055,
-   "end": 140.44444444444403,
+   "start": 120.44444444444379,
+   "end": 125.77777777777705,
    "target": -25,
-   "compensation": 8.68,
-   "measured": -23.9,
-   "diff": 1.1
+   "compensation": 6.7,
+   "measured": -23.42,
+   "diff": 1.58
   },
   {
    "mark": "Departure",
    "label": "他乡的日常",
-   "start": 140.44444444444403,
-   "end": 143.44444444444403,
+   "start": 125.77777777777705,
+   "end": 128.77777777777703,
    "target": -28,
-   "compensation": 2.32,
-   "measured": -26.86,
-   "diff": 1.14
+   "compensation": 0.24,
+   "measured": -26.23,
+   "diff": 1.77
   },
   {
    "mark": "Tokyo",
    "label": "Tokyo",
-   "start": 143.44444444444403,
-   "end": 152.44444444444403,
+   "start": 128.77777777777703,
+   "end": 137.77777777777703,
    "target": -21,
-   "compensation": 3.25,
-   "measured": -19.9,
-   "diff": 1.1
+   "compensation": 2.01,
+   "measured": -19.29,
+   "diff": 1.71
   },
   {
    "mark": "Train",
    "label": "the sea from the train window",
-   "start": 152.44444444444403,
-   "end": 155.44444444444403,
-   "target": -21,
-   "compensation": -0.34,
-   "measured": -19.9,
-   "diff": 1.1
+   "start": 137.77777777777703,
+   "end": 140.77777777777703,
+   "target": -22.5,
+   "compensation": -0.96,
+   "measured": -20.79,
+   "diff": 1.71
   },
   {
    "mark": "Fog",
    "label": "大室山, rain and fog",
-   "start": 155.44444444444403,
-   "end": 159.44444444444403,
+   "start": 140.77777777777703,
+   "end": 144.77777777777703,
    "target": -23,
-   "compensation": 0.59,
-   "measured": -21.9,
-   "diff": 1.1
+   "compensation": -0.05,
+   "measured": -21.29,
+   "diff": 1.71
   },
   {
    "mark": "Kyoto",
    "label": "凶 → 大吉, Kyoto, Nagoya",
-   "start": 159.44444444444403,
-   "end": 177.27118606472504,
-   "target": -20,
-   "compensation": -3.05,
-   "measured": -18.9,
-   "diff": 1.1
+   "start": 144.77777777777703,
+   "end": 162.60451939805804,
+   "target": -21.5,
+   "compensation": -2.83,
+   "measured": -19.79,
+   "diff": 1.71
   },
   {
    "mark": "Meals",
    "label": "nine prints, nine plucks",
-   "start": 177.27118606472504,
-   "end": 187.937852731392,
-   "target": -21.5,
-   "compensation": 5.78,
-   "measured": -20.45,
-   "diff": 1.05
+   "start": 162.60451939805804,
+   "end": 173.27118606472501,
+   "target": -23.5,
+   "compensation": 4.42,
+   "measured": -21.79,
+   "diff": 1.71
   },
   {
    "mark": "Pencil",
    "label": "梦里又见故人",
-   "start": 187.937852731392,
-   "end": 191.27118606472527,
+   "start": 173.27118606472501,
+   "end": 176.60451939805827,
    "target": -28,
-   "compensation": 6.65,
-   "measured": -26.89,
-   "diff": 1.11
+   "compensation": 4.8,
+   "measured": -26.29,
+   "diff": 1.71
   },
   {
    "mark": "Spring",
    "label": "the dream: a classroom, the desk mate",
-   "start": 191.27118606472527,
-   "end": 204.6045193980583,
+   "start": 176.60451939805827,
+   "end": 189.9378527313913,
    "target": -22.5,
-   "compensation": 2.3,
-   "measured": -21.4,
-   "diff": 1.1
+   "compensation": 1.3,
+   "measured": -20.79,
+   "diff": 1.71
   },
   {
    "mark": "Door",
    "label": "into E",
-   "start": 204.6045193980583,
-   "end": 209.93785273139179,
-   "target": -19.5,
-   "compensation": -3.66,
-   "measured": -18.4,
-   "diff": 1.1
+   "start": 189.9378527313913,
+   "end": 195.2711860647248,
+   "target": -20.5,
+   "compensation": -6.12,
+   "measured": -18.79,
+   "diff": 1.71
   },
   {
    "mark": "Dinner",
    "label": "the only tutti",
-   "start": 209.93785273139179,
-   "end": 231.27118606472573,
-   "target": -16.5,
-   "compensation": -4.69,
-   "measured": -15.4,
-   "diff": 1.1
+   "start": 195.2711860647248,
+   "end": 216.60451939805873,
+   "target": -17,
+   "compensation": -5.07,
+   "measured": -15.29,
+   "diff": 1.71
   },
   {
    "mark": "After",
    "label": "the letter to her, three lines on three piano attacks",
-   "start": 231.27118606472573,
-   "end": 247.937852731392,
+   "start": 216.60451939805873,
+   "end": 233.27118606472501,
    "target": -26.5,
-   "compensation": 1.81,
-   "measured": -25.4,
-   "diff": 1.1
+   "compensation": 1.63,
+   "measured": -24.79,
+   "diff": 1.71
   },
   {
    "mark": "Step",
    "label": "the call",
-   "start": 247.937852731392,
-   "end": 258.60451939805876,
+   "start": 233.27118606472501,
+   "end": 243.93785273139198,
    "target": -25,
-   "compensation": 3.51,
-   "measured": -23.9,
-   "diff": 1.1
+   "compensation": 2.02,
+   "measured": -23.29,
+   "diff": 1.71
   },
   {
    "mark": "Page",
    "label": "字里行间的我",
-   "start": 258.60451939805876,
-   "end": 261.27118606472527,
+   "start": 243.93785273139198,
+   "end": 246.60451939805873,
    "target": -30,
-   "compensation": 5.75,
-   "measured": -28.9,
-   "diff": 1.1
+   "compensation": 3.71,
+   "measured": -28.29,
+   "diff": 1.71
   },
   {
    "mark": "Written",
    "label": "dictation",
-   "start": 261.27118606472527,
-   "end": 271.93785273139133,
+   "start": 246.60451939805873,
+   "end": 257.2711860647256,
    "target": -31,
-   "compensation": 5.36,
-   "measured": -29.89,
-   "diff": 1.11
+   "compensation": 4.46,
+   "measured": -29.38,
+   "diff": 1.62
   },
   {
    "mark": "Hush",
    "label": "the chat: only the typing",
-   "start": 271.93785273139133,
-   "end": 285.2711860647239,
+   "start": 257.2711860647256,
+   "end": 270.6045193980582,
    "target": null,
-   "compensation": 5.36,
+   "compensation": 4.46,
    "measured": null,
    "diff": null
   },
   {
    "mark": "Letter",
    "label": "ChatGPT's letter: 亲爱的 Innei",
-   "start": 285.2711860647239,
-   "end": 291.2711860647239,
+   "start": 270.6045193980582,
+   "end": 276.6045193980582,
    "target": -26.5,
-   "compensation": 8.72,
-   "measured": -25.4,
-   "diff": 1.1
+   "compensation": 7.61,
+   "measured": -24.79,
+   "diff": 1.71
   },
   {
    "mark": "World",
    "label": "理解世界",
-   "start": 291.2711860647239,
-   "end": 300.2711860647239,
-   "target": -24.5,
-   "compensation": 6.3,
-   "measured": -23.4,
-   "diff": 1.1
+   "start": 276.6045193980582,
+   "end": 285.6045193980582,
+   "target": -26,
+   "compensation": 2.87,
+   "measured": -24.29,
+   "diff": 1.71
   },
   {
    "mark": "Turn",
    "label": "爱与同频 · 职业与创造 · 关于未来",
-   "start": 300.2711860647239,
-   "end": 330.2711860647239,
+   "start": 285.6045193980582,
+   "end": 315.6045193980582,
    "target": -23.5,
-   "compensation": 3.38,
-   "measured": -22.4,
-   "diff": 1.1
+   "compensation": 1.86,
+   "measured": -21.79,
+   "diff": 1.71
   },
   {
    "mark": "Last",
    "label": "写在最后; five harp notes draw the staff",
-   "start": 330.2711860647239,
-   "end": 345.2711860647239,
+   "start": 315.6045193980582,
+   "end": 330.6045193980582,
    "target": -24,
-   "compensation": -0.14,
-   "measured": -22.9,
-   "diff": 1.1
+   "compensation": -0.29,
+   "measured": -22.29,
+   "diff": 1.71
   },
   {
    "mark": "Reveal",
    "label": "the score page: the music was his all along",
-   "start": 345.2711860647239,
-   "end": 366.604519398056,
-   "target": -20,
-   "compensation": 1.47,
-   "measured": -18.9,
-   "diff": 1.1
+   "start": 330.6045193980582,
+   "end": 351.9378527313903,
+   "target": -20.5,
+   "compensation": -0.51,
+   "measured": -18.79,
+   "diff": 1.71
   },
   {
    "mark": "Line",
    "label": "one line left",
-   "start": 366.604519398056,
-   "end": 371.93785273138906,
+   "start": 351.9378527313903,
+   "end": 357.27118606472334,
    "target": -22.5,
-   "compensation": 5.51,
-   "measured": -21.4,
-   "diff": 1.1
+   "compensation": 3.57,
+   "measured": -20.79,
+   "diff": 1.71
   },
   {
    "mark": "Finale",
    "label": "三亚 · 明天以后",
-   "start": 371.93785273138906,
-   "end": 425.27118606471936,
-   "target": -21,
-   "compensation": 5.68,
-   "measured": -19.93,
-   "diff": 1.07
+   "start": 357.27118606472334,
+   "end": 410.60451939805364,
+   "target": -22,
+   "compensation": 4.84,
+   "measured": -20.3,
+   "diff": 1.7
   },
   {
    "mark": "End",
    "label": "落款",
-   "start": 425.27118606471936,
-   "end": 433.0403125,
+   "start": 410.60451939805364,
+   "end": 418.38722916666666,
    "target": -24,
-   "compensation": 3.64,
-   "measured": -22.9,
-   "diff": 1.1
+   "compensation": 2.13,
+   "measured": -22.29,
+   "diff": 1.71
   }
  ],
  "seams": [
   {
    "from": "Winter",
    "to": "Idle",
-   "time": 65.678,
-   "dip": 28.1,
+   "time": 51.011,
+   "dip": 27.7,
    "sounding": []
   },
   {
    "from": "Dawn",
    "to": "Cards",
-   "time": 108.344,
-   "dip": 46.2,
+   "time": 93.678,
+   "dip": 45.2,
    "sounding": []
   },
   {
    "from": "Market",
    "to": "Opc",
-   "time": 134.861,
-   "dip": 9.4,
+   "time": 120.194,
+   "dip": 9.5,
    "sounding": [
     "piano"
    ]
@@ -372,8 +362,8 @@
   {
    "from": "Opc",
    "to": "Departure",
-   "time": 140.344,
-   "dip": 28.8,
+   "time": 125.678,
+   "dip": 28.7,
    "sounding": [
     "piano"
    ]
@@ -381,24 +371,15 @@
   {
    "from": "Departure",
    "to": "Tokyo",
-   "time": 143.344,
-   "dip": 20.4,
+   "time": 128.678,
+   "dip": 20.6,
    "sounding": []
-  },
-  {
-   "from": "Tokyo",
-   "to": "Train",
-   "time": 152.344,
-   "dip": 8.3,
-   "sounding": [
-    "piano"
-   ]
   },
   {
    "from": "Meals",
    "to": "Pencil",
-   "time": 187.838,
-   "dip": 11.7,
+   "time": 173.171,
+   "dip": 11.5,
    "sounding": [
     "piano"
    ]
@@ -406,8 +387,8 @@
   {
    "from": "Pencil",
    "to": "Spring",
-   "time": 191.421,
-   "dip": 10.1,
+   "time": 176.755,
+   "dip": 9.3,
    "sounding": [
     "violins"
    ]
@@ -415,8 +396,8 @@
   {
    "from": "Dinner",
    "to": "After",
-   "time": 231.171,
-   "dip": 24.1,
+   "time": 216.505,
+   "dip": 23.3,
    "sounding": [
     "piano"
    ]
@@ -424,8 +405,8 @@
   {
    "from": "After",
    "to": "Step",
-   "time": 247.688,
-   "dip": 15.3,
+   "time": 233.171,
+   "dip": 14.9,
    "sounding": [
     "piano"
    ]
@@ -433,22 +414,29 @@
   {
    "from": "Page",
    "to": "Written",
-   "time": 261.171,
-   "dip": 19.8,
+   "time": 246.505,
+   "dip": 20.1,
+   "sounding": []
+  },
+  {
+   "from": "Written",
+   "to": "Hush",
+   "time": 257.521,
+   "dip": 27.9,
    "sounding": []
   },
   {
    "from": "Hush",
    "to": "Letter",
-   "time": 285.021,
-   "dip": 84.2,
+   "time": 270.355,
+   "dip": 84.7,
    "sounding": []
   },
   {
    "from": "Letter",
    "to": "World",
-   "time": 291.171,
-   "dip": 16.7,
+   "time": 276.505,
+   "dip": 15.8,
    "sounding": [
     "piano"
    ]
@@ -456,8 +444,8 @@
   {
    "from": "Line",
    "to": "Finale",
-   "time": 371.838,
-   "dip": 9,
+   "time": 357.171,
+   "dip": 9.3,
    "sounding": [
     "piano"
    ]
@@ -465,8 +453,8 @@
   {
    "from": "Finale",
    "to": "End",
-   "time": 425.521,
-   "dip": 16.7,
+   "time": 410.855,
+   "dip": 17.4,
    "sounding": []
   }
  ],

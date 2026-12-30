@@ -22,8 +22,8 @@ const CARDS = [
   ["kansoku", "観測", "研究市场行情"],
 ];
 const cards = hits("maker", "card-pizz");
-const [buy, crash, milestone] = hits("maker", "market-hits");
-const business = crash - 1.35;
+const [buy, bottom, flat, milestone] = hits("maker", "market-hits");
+const business = flat - 1.35;
 // where each print lands on the desk (frame fractions, centre)
 const DESK_SPOTS = [[0.13, 0.62], [0.29, 0.69], [0.45, 0.62], [0.61, 0.7], [0.75, 0.63], [0.36, 0.5]]; // five eighths at q = 80: each card lands on its pluck in the score // when card k arrives in the middle
 const SUBS = [
@@ -65,9 +65,8 @@ export function maker(t, tm, F, size) {
   if (dawnA > 0) plates.push({ name: "roomDawn" in size ? "roomDawn" : "room", rect: cover("roomDawn" in size ? "roomDawn" : "room", 1.02, 0.5, 0.5), a: dawnA });
   const scr = [room[0] + 0.79 * room[2], room[1] + 0.1 * room[3], 0.17 * room[2], 0.36 * room[3]];
   const box = [W * 0.14, H * 0.08, W * 0.72, H * 0.74];
-  // Keep the purchase pinned at the peak through the punchline. The low note
-  // finishes flattening the chart before Artideck's revenue comes into view.
-  const settle = io(ramp(t, business - 0.4, crash));
+  // The bass lands on the loss. The quieter next note finishes flattening the chart.
+  const settle = io(ramp(t, business - 0.4, flat));
   const rise = io(ramp(t, milestone - 1.44, milestone - 0.45));
   const foreground = [];
   CARDS.forEach(([name, title], k) => {
@@ -112,7 +111,6 @@ export function maker(t, tm, F, size) {
   // 14–26: the price line; bought at the top; halved by the dip in the music
   if (t >= 13.6 && t < 31) {
     const at = ([x, y]) => [box[0] + x * box[2], box[1] + y * box[3]];
-    const bottom = business - 1.8;
     const upTo = 0.62 * io(ramp(t, 14, buy)) + 0.38 * io(ramp(t, buy + 0.25, bottom));
     // Interpolate the tip between samples during the slow slide after the purchase.
     const cursor = upTo * (PRICE.length - 1), index = Math.floor(cursor);
@@ -129,7 +127,7 @@ export function maker(t, tm, F, size) {
       segs.push({ a: [peak[0], peak[1] - H * 0.06], b: [peak[0], peak[1] - H * 0.015], lw: 1.2, alpha: mark, color: RED });
       texts.push({ s: "买在了山顶", x: peak[0], y: peak[1] - H * 0.085, size: H * (W < 700 ? 0.054 : 0.036), align: "center", color: RED, alpha: mark, weight: 600 });
     }
-    const half = ramp(t, bottom - 0.2, bottom + 0.1) * (1 - settle);
+    const half = ramp(t, bottom - 0.12, bottom + 0.12) * (1 - settle);
     if (half > 0) { const e = shown.at(-1); texts.push({ s: "-50%", x: e[0] + H * 0.02, y: e[1], size: H * (W < 700 ? 0.062 : 0.043), color: RED, alpha: half, weight: 600 }); }
     texts.push({ s: "観測 · 半导体", x: box[0], y: box[1] - H * 0.01, size: H * (W < 700 ? 0.048 : 0.026), color: INK, alpha: ramp(t, 14, 14.8) * (1 - settle) * 0.7 });
     // The old name comes back with the print. The number waits for the chord.

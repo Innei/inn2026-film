@@ -53,7 +53,7 @@ export function idle(t, tm, F, size) {
 
   // 0–8: the horizon lands on the desk edge; the room is drawn, then lit from the screen — at dusk
   const deskY = room[1] + DESK * room[3];
-  if (t < 4) { const k = io(ramp(t, 0, 2.6)); segs.push({ a: [0, lerp(horizonAt(38, F, size), deskY, k)], b: [W, lerp(horizonAt(38, F, size), deskY, k)], lw: 1.3, alpha: 1 - ramp(t, 3, 4) }); }
+  if (t < 4) { const k = io(ramp(t, 0, 2.6)); segs.push({ a: [0, lerp(horizonAt(26, F, size), deskY, k)], b: [W, lerp(horizonAt(26, F, size), deskY, k)], lw: 1.3, alpha: 1 - ramp(t, 3, 4) }); }
   inks.push({ name: "room", rect: room, p: ramp(t, 0.6, 3.6), f: [0.5, DESK], alpha: 1 - 0.95 * ramp(t, 6, 8.5), lw: 1.05 });
   const dusk = has("roomDusk") ? "roomDusk" : "room", P = ramp(t, 2.4, 8.2);
   plates.push({ name: dusk, rect: room, a: 1, p: P, f: SCREEN });
